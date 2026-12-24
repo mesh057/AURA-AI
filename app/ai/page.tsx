@@ -1,0 +1,2 @@
+import AIAssistant from "@/components/AIAssistant";
+export default function AIPage(){return <main className="container py-12 max-w-4xl"><p className="text-blue-300 text-sm uppercase tracking-widest">TechPulse Intelligence</p><h1 className="text-4xl font-black mt-2">AI News Assistant</h1><p className="muted mt-3 mb-8">Paste an article or a news excerpt to generate a clear summary and key takeaways.</p><AIAssistant/></main>}

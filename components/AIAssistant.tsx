@@ -1,0 +1,8 @@
+"use client";
+import { useState } from "react";
+import { Sparkles } from "lucide-react";
+export default function AIAssistant(){
+ const [title,setTitle]=useState(""); const [content,setContent]=useState(""); const [result,setResult]=useState(""); const [busy,setBusy]=useState(false); const [error,setError]=useState("");
+ async function submit(e:React.FormEvent){e.preventDefault();setBusy(true);setError("");setResult("");try{const r=await fetch("/api/summarize",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({title,content})});const data=await r.json();if(!r.ok)throw new Error(data.error||"Unable to summarize.");setResult(data.summary);}catch(e){setError(e instanceof Error?e.message:"Something went wrong.");}finally{setBusy(false);}}
+ return <form onSubmit={submit} className="panel p-6 space-y-4"><label className="block text-sm font-semibold">Article headline<input className="input mt-2" value={title} onChange={e=>setTitle(e.target.value)} placeholder="Enter the headline"/></label><label className="block text-sm font-semibold">Article text<textarea className="input mt-2 min-h-56" value={content} onChange={e=>setContent(e.target.value)} placeholder="Paste the article text here..." required/></label><button className="button" disabled={busy||!content.trim()}><Sparkles size={17}/>{busy?"Summarizing...":"Generate summary"}</button>{error&&<p className="text-amber-300 text-sm">{error}</p>}{result&&<div className="border-t border-slate-700 pt-5"><h2 className="font-bold text-xl mb-3">AI summary</h2><div className="whitespace-pre-wrap leading-7 muted">{result}</div><p className="text-xs muted mt-4">AI-generated summary. Verify important details against the original source.</p></div>}</form>;
+}

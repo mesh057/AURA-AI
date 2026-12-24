@@ -1,0 +1,1408 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AURA AI — One Intelligence. Endless Possibilities. Your intelligent workspace for chat, documents, code, creativity, language, and productivity.">
+  <title>AURA AI — One Intelligence. Endless Possibilities.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #070914;
+      --bg-soft: #0b0e1b;
+      --surface: #101425;
+      --surface-2: #151a2d;
+      --surface-3: #1b2137;
+      --text: #f4f6ff;
+      --muted: #969db8;
+      --subtle: #68708c;
+      --border: rgba(255,255,255,.085);
+      --border-strong: rgba(255,255,255,.15);
+      --primary: #8267f5;
+      --primary-2: #6377f6;
+      --blue: #4d8dff;
+      --cyan: #55c8ef;
+      --green: #46cf9a;
+      --amber: #f6bb5c;
+      --red: #f07185;
+      --gradient: linear-gradient(135deg,#9674ff 0%,#6c72f6 48%,#4b9fff 100%);
+      --shadow: 0 24px 80px rgba(0,0,0,.34);
+      --shadow-sm: 0 10px 35px rgba(0,0,0,.2);
+      --radius: 18px;
+      --radius-sm: 12px;
+      --sidebar: 252px;
+      color-scheme: dark;
+    }
+    html[data-theme="light"] {
+      --bg: #f7f8fd;
+      --bg-soft: #f1f3fa;
+      --surface: #ffffff;
+      --surface-2: #f7f8fd;
+      --surface-3: #eef0f8;
+      --text: #16182d;
+      --muted: #626a82;
+      --subtle: #8990a5;
+      --border: rgba(25,30,60,.09);
+      --border-strong: rgba(25,30,60,.16);
+      --shadow: 0 24px 70px rgba(46,52,100,.11);
+      --shadow-sm: 0 10px 30px rgba(46,52,100,.08);
+      color-scheme: light;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: "DM Sans", sans-serif; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+    body.modal-open { overflow: hidden; }
+    button, input, textarea, select { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button { color: inherit; }
+    a { color: inherit; text-decoration: none; }
+    button { cursor: pointer; }
+    img, svg { display: block; }
+    h1,h2,h3,h4,p { margin-top: 0; }
+    h1,h2,h3,h4,.logo { font-family: "Manrope", sans-serif; }
+    ::selection { background: rgba(130,103,245,.35); }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-thumb { background: var(--surface-3); border-radius: 20px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    :focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+    .hidden { display: none !important; }
+    .muted { color: var(--muted); }
+    .gradient-text { background: linear-gradient(100deg,#b49aff,#8295ff 48%,#65c6ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .container { width: min(1180px, calc(100% - 40px)); margin: auto; }
+    .section { padding: 100px 0; position: relative; }
+    .section-head { text-align: center; max-width: 690px; margin: 0 auto 48px; }
+    .section-head h2 { font-size: clamp(30px,4vw,44px); line-height: 1.15; letter-spacing: -.04em; margin-bottom: 15px; }
+    .section-head p { color: var(--muted); font-size: 17px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; color: #b7a4ff; background: rgba(130,103,245,.1); border: 1px solid rgba(130,103,245,.22); border-radius: 100px; padding: 7px 12px; font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+    html[data-theme="light"] .eyebrow { color: #6950c7; }
+    .eyebrow svg { width: 14px; height: 14px; }
+    .btn { border: 1px solid transparent; border-radius: 11px; padding: 11px 17px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-weight: 600; font-size: 14px; transition: .2s ease; white-space: nowrap; background: none; }
+    .btn svg { width: 17px; height: 17px; }
+    .btn-primary { background: var(--gradient); color: white; box-shadow: 0 8px 26px rgba(112,92,238,.28); }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(112,92,238,.4); }
+    .btn-secondary { background: var(--surface); border-color: var(--border); }
+    .btn-secondary:hover { border-color: var(--border-strong); background: var(--surface-2); }
+    .btn-ghost { color: var(--muted); padding-inline: 12px; }
+    .btn-ghost:hover { color: var(--text); background: var(--surface-2); }
+    .btn-danger { color: var(--red); border-color: rgba(240,113,133,.2); background: rgba(240,113,133,.07); }
+    .btn-sm { padding: 8px 12px; font-size: 13px; border-radius: 9px; }
+    .icon-btn { width: 39px; height: 39px; border: 1px solid var(--border); border-radius: 11px; background: var(--surface); display: grid; place-items: center; position: relative; transition: .2s; }
+    .icon-btn:hover { background: var(--surface-2); border-color: var(--border-strong); }
+    .icon-btn svg { width: 18px; height: 18px; }
+    .badge { display: inline-flex; align-items: center; gap: 5px; padding: 4px 8px; border-radius: 7px; background: var(--surface-3); color: var(--muted); font-size: 11px; font-weight: 700; }
+    .badge.source { color: #83d8ff; background: rgba(77,141,255,.1); }
+    .badge.ai { color: #b9a4ff; background: rgba(130,103,245,.1); }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+    .card-pad { padding: 22px; }
+    .card-title { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+    .card-title h3 { margin: 0; font-size: 16px; }
+    .text-btn { border: 0; background: none; color: #a894ff; font-size: 13px; font-weight: 600; padding: 3px; }
+    .text-btn:hover { color: #c1b2ff; }
+    .empty { padding: 32px 18px; text-align: center; color: var(--muted); }
+    .empty svg { width: 32px; height: 32px; margin: 0 auto 10px; opacity: .6; }
+    .empty p { margin: 0; font-size: 14px; }
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* Navigation and landing */
+    .landing-nav { position: fixed; z-index: 50; top: 0; left: 0; right: 0; border-bottom: 1px solid transparent; transition: .25s; }
+    .landing-nav.scrolled { background: color-mix(in srgb, var(--bg) 84%, transparent); backdrop-filter: blur(18px); border-color: var(--border); }
+    .nav-inner { height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+    .logo { display: inline-flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 800; letter-spacing: -.04em; flex-shrink: 0; }
+    .logo > span:last-child span { color: #9b85fa; }
+    .logo-mark { width: 34px; height: 34px; border-radius: 11px; background: conic-gradient(from 210deg,#5d8cff,#8c64f4,#d08cff,#5d8cff); display: grid; place-items: center; position: relative; box-shadow: 0 6px 20px rgba(121,93,238,.35); }
+    .logo-mark::before { content: ""; width: 13px; height: 13px; border: 2px solid white; border-radius: 50% 50% 50% 3px; transform: rotate(-45deg); }
+    .logo-mark::after { content: ""; position: absolute; width: 5px; height: 5px; border-radius: 50%; background: #fff; top: 7px; right: 7px; }
+    .nav-links { display: flex; align-items: center; gap: 28px; margin-left: auto; }
+    .nav-links a { color: var(--muted); font-size: 14px; font-weight: 500; }
+    .nav-links a:hover { color: var(--text); }
+    .nav-actions { display: flex; align-items: center; gap: 9px; }
+    .mobile-menu-btn { display: none; }
+    .hero { min-height: 850px; padding: 168px 0 90px; overflow: hidden; position: relative; }
+    .hero::before { content: ""; position: absolute; width: 900px; height: 700px; left: 50%; top: -220px; transform: translateX(-50%); background: radial-gradient(ellipse,rgba(117,82,226,.19),rgba(56,104,211,.06) 45%,transparent 70%); pointer-events: none; }
+    .hero-grid-bg { position: absolute; inset: 0; background-image: linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px); background-size: 70px 70px; mask-image: linear-gradient(to bottom,black,transparent 75%); opacity: .22; pointer-events: none; }
+    .hero-content { text-align: center; position: relative; z-index: 2; max-width: 920px; margin: auto; }
+    .hero h1 { font-size: clamp(46px,6.6vw,78px); line-height: 1.04; letter-spacing: -.06em; margin: 24px 0; }
+    .hero-subtitle { max-width: 650px; margin: 0 auto 30px; color: var(--muted); font-size: 18px; }
+    .hero-prompt { max-width: 720px; margin: 0 auto; background: color-mix(in srgb,var(--surface) 92%,transparent); border: 1px solid var(--border-strong); border-radius: 18px; padding: 10px 10px 10px 18px; display: flex; align-items: center; gap: 12px; box-shadow: var(--shadow); text-align: left; }
+    .hero-prompt:focus-within { border-color: rgba(144,116,248,.65); box-shadow: 0 0 0 4px rgba(130,103,245,.09),var(--shadow); }
+    .hero-prompt > svg { color: #a48afb; width: 22px; flex-shrink: 0; }
+    .hero-prompt input { flex: 1; min-width: 0; background: none; border: 0; outline: 0; color: var(--text); height: 44px; font-size: 15px; }
+    .hero-prompt input::placeholder { color: var(--subtle); }
+    .hero-prompt .btn { height: 44px; }
+    .hero-actions { display: flex; justify-content: center; gap: 12px; margin-top: 22px; }
+    .hero-note { margin-top: 16px; font-size: 12px; color: var(--subtle); display: flex; justify-content: center; align-items: center; gap: 6px; }
+    .hero-note svg { width: 13px; height: 13px; }
+    .hero-preview { max-width: 1030px; margin: 75px auto 0; position: relative; z-index: 2; }
+    .preview-glow { position: absolute; inset: 15% 8% -10%; background: rgba(107,82,231,.25); filter: blur(80px); border-radius: 50%; }
+    .preview-window { position: relative; border: 1px solid var(--border-strong); background: var(--surface); border-radius: 22px; box-shadow: 0 40px 100px rgba(0,0,0,.45); overflow: hidden; text-align: left; transform: perspective(1400px) rotateX(4deg); transform-origin: center top; }
+    .preview-top { height: 48px; border-bottom: 1px solid var(--border); display: flex; align-items: center; padding: 0 17px; gap: 6px; }
+    .window-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--surface-3); }
+    .window-dot:first-child { background: #ee7d8d; }
+    .window-dot:nth-child(2) { background: #e9ba62; }
+    .window-dot:nth-child(3) { background: #55c795; }
+    .preview-address { width: 240px; height: 23px; border-radius: 7px; background: var(--surface-2); margin: auto; }
+    .preview-body { display: grid; grid-template-columns: 180px 1fr; min-height: 390px; }
+    .preview-sidebar { border-right: 1px solid var(--border); padding: 22px 15px; background: var(--bg-soft); }
+    .preview-logo { margin: 0 8px 25px; }
+    .preview-nav-item { height: 32px; border-radius: 8px; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; padding: 0 10px; color: var(--muted); font-size: 11px; }
+    .preview-nav-item.active { background: rgba(130,103,245,.14); color: #b4a0ff; }
+    .preview-nav-item i { width: 13px; height: 13px; }
+    .preview-main { padding: 27px; background: radial-gradient(circle at 80% 0,rgba(112,85,220,.09),transparent 42%); }
+    .preview-welcome { font-size: 21px; font-weight: 700; margin-bottom: 4px; font-family: Manrope; }
+    .preview-sub { font-size: 11px; color: var(--muted); margin-bottom: 20px; }
+    .preview-chatbox { border: 1px solid var(--border); border-radius: 12px; padding: 13px; display: flex; align-items: center; gap: 9px; color: var(--subtle); font-size: 11px; margin-bottom: 18px; }
+    .preview-chatbox i { width: 15px; color: #a488fa; }
+    .preview-send { margin-left: auto; width: 26px; height: 26px; border-radius: 8px; background: var(--gradient); display: grid; place-items: center; }
+    .preview-send i { color: white; width: 12px; }
+    .preview-stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-bottom: 18px; }
+    .preview-stat { border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
+    .preview-stat small { display: block; color: var(--muted); font-size: 9px; }
+    .preview-stat strong { font-size: 18px; font-family: Manrope; }
+    .preview-tools { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; }
+    .preview-tool { border: 1px solid var(--border); border-radius: 11px; padding: 14px 10px; }
+    .preview-tool i { width: 17px; color: #a48bf7; margin-bottom: 9px; }
+    .preview-tool b { display: block; font-size: 10px; }
+    .preview-tool small { font-size: 8px; color: var(--muted); }
+    .float-chip { position: absolute; z-index: 3; padding: 11px 15px; background: color-mix(in srgb,var(--surface) 90%,transparent); backdrop-filter: blur(12px); border: 1px solid var(--border-strong); border-radius: 12px; box-shadow: var(--shadow-sm); display: flex; align-items: center; gap: 9px; font-size: 12px; font-weight: 600; animation: float 5s ease-in-out infinite; }
+    .float-chip svg { width: 16px; color: var(--green); }
+    .float-chip.one { right: -35px; top: 80px; }
+    .float-chip.two { left: -40px; bottom: 70px; animation-delay: -2.5s; }
+    .float-chip.two svg { color: #a48bf7; }
+    @keyframes float { 50% { transform: translateY(-10px); } }
+    .logo-strip { padding: 25px 0 70px; text-align: center; color: var(--subtle); font-size: 12px; }
+    .audience-list { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px 35px; margin-top: 16px; }
+    .audience-list span { display: flex; align-items: center; gap: 7px; color: var(--muted); font-size: 13px; }
+    .audience-list svg { width: 15px; height: 15px; color: #8c76dc; }
+    .tools-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
+    .tool-card { padding: 25px; position: relative; overflow: hidden; transition: .25s ease; cursor: pointer; }
+    .tool-card::after { content: ""; position: absolute; width: 150px; height: 150px; border-radius: 50%; background: var(--tool-color,rgba(130,103,245,.15)); filter: blur(55px); right: -80px; top: -80px; opacity: .45; }
+    .tool-card:hover { transform: translateY(-5px); border-color: rgba(143,116,246,.35); box-shadow: var(--shadow-sm); }
+    .tool-icon { width: 46px; height: 46px; border-radius: 13px; display: grid; place-items: center; margin-bottom: 20px; background: rgba(130,103,245,.12); color: #ad96ff; }
+    .tool-icon.blue { background: rgba(77,141,255,.11); color: #70afff; }
+    .tool-icon.cyan { background: rgba(85,200,239,.1); color: #64cee9; }
+    .tool-icon.green { background: rgba(70,207,154,.1); color: #58d3a5; }
+    .tool-icon.amber { background: rgba(246,187,92,.1); color: #f4bd68; }
+    .tool-icon.rose { background: rgba(240,113,133,.1); color: #f38598; }
+    .tool-icon svg { width: 22px; height: 22px; }
+    .tool-card h3 { font-size: 18px; margin-bottom: 9px; }
+    .tool-card p { color: var(--muted); font-size: 14px; margin-bottom: 18px; min-height: 44px; }
+    .tool-link { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: #ae97ff; }
+    .tool-link svg { width: 15px; transition: transform .2s; }
+    .tool-card:hover .tool-link svg { transform: translateX(4px); }
+    .steps { display: grid; grid-template-columns: repeat(3,1fr); gap: 25px; counter-reset: steps; }
+    .step { padding: 28px; position: relative; }
+    .step-number { width: 37px; height: 37px; border: 1px solid rgba(143,116,246,.3); color: #b39bfa; background: rgba(130,103,245,.08); border-radius: 11px; display: grid; place-items: center; font-weight: 800; font-family: Manrope; margin-bottom: 22px; }
+    .step h3 { font-size: 18px; }
+    .step p { color: var(--muted); font-size: 14px; margin: 0; }
+    .benefits-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: center; }
+    .benefits-copy h2 { font-size: clamp(32px,4vw,46px); line-height: 1.14; letter-spacing: -.045em; }
+    .benefits-copy > p { color: var(--muted); font-size: 16px; }
+    .benefit-list { display: grid; gap: 18px; margin-top: 28px; }
+    .benefit-item { display: flex; gap: 13px; }
+    .benefit-check { width: 25px; height: 25px; border-radius: 8px; background: rgba(70,207,154,.1); color: var(--green); display: grid; place-items: center; flex-shrink: 0; }
+    .benefit-check svg { width: 14px; }
+    .benefit-item b { display: block; margin-bottom: 2px; }
+    .benefit-item p { color: var(--muted); font-size: 13px; margin: 0; }
+    .intelligence-panel { min-height: 430px; padding: 30px; position: relative; overflow: hidden; background: radial-gradient(circle at 50% 45%,rgba(130,103,245,.18),transparent 46%),var(--surface); }
+    .aura-orbit { width: 310px; height: 310px; margin: 20px auto; position: relative; display: grid; place-items: center; }
+    .orbit-ring { position: absolute; inset: 0; border: 1px solid rgba(151,126,245,.2); border-radius: 50%; animation: spin 22s linear infinite; }
+    .orbit-ring:nth-child(2) { inset: 35px; animation-direction: reverse; animation-duration: 16s; border-style: dashed; }
+    .orbit-ring::after { content: ""; position: absolute; width: 11px; height: 11px; border-radius: 50%; background: #9477fa; top: 23px; left: 35px; box-shadow: 0 0 20px #9477fa; }
+    .aura-core { width: 120px; height: 120px; border-radius: 36px; background: conic-gradient(from 180deg,#5f88ef,#9364e9,#d18cd9,#5f88ef); transform: rotate(45deg); box-shadow: 0 0 70px rgba(139,102,239,.4); animation: corePulse 4s ease-in-out infinite; }
+    .aura-core::after { content: "A"; position: absolute; inset: 0; display: grid; place-items: center; transform: rotate(-45deg); font-family: Manrope; font-weight: 800; font-size: 48px; color: white; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes corePulse { 50% { border-radius: 50%; box-shadow: 0 0 90px rgba(139,102,239,.55); } }
+    .orbit-label { position: absolute; background: var(--surface-2); border: 1px solid var(--border); padding: 7px 10px; border-radius: 9px; font-size: 10px; font-weight: 600; }
+    .orbit-label.l1 { top: 25px; right: -3px; }
+    .orbit-label.l2 { bottom: 42px; left: -12px; }
+    .orbit-label.l3 { bottom: 20px; right: 3px; }
+    .testimonials { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
+    .testimonial { padding: 25px; }
+    .sample-label { color: var(--amber); font-size: 10px; letter-spacing: .09em; text-transform: uppercase; font-weight: 800; }
+    .stars { color: #f5bf61; letter-spacing: 3px; margin: 15px 0; font-size: 13px; }
+    .testimonial blockquote { margin: 0 0 22px; color: var(--muted); font-size: 14px; }
+    .person { display: flex; align-items: center; gap: 11px; }
+    .avatar { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(135deg,#6d58ad,#416a9e); color: #fff; font-weight: 700; font-size: 12px; flex-shrink: 0; }
+    .person b { display: block; font-size: 13px; }
+    .person small { color: var(--subtle); font-size: 11px; }
+    .billing-toggle { display: inline-flex; align-items: center; padding: 4px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; margin-top: 20px; }
+    .billing-toggle button { border: 0; background: none; color: var(--muted); padding: 8px 14px; border-radius: 8px; font-size: 12px; font-weight: 700; }
+    .billing-toggle button.active { background: var(--surface-3); color: var(--text); }
+    .billing-toggle span { color: var(--green); font-size: 10px; margin-left: 4px; }
+    .pricing-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; align-items: stretch; }
+    .price-card { padding: 28px; display: flex; flex-direction: column; position: relative; }
+    .price-card.featured { border-color: rgba(143,116,246,.55); background: linear-gradient(180deg,rgba(130,103,245,.08),transparent 40%),var(--surface); box-shadow: 0 20px 60px rgba(90,65,180,.14); }
+    .popular { position: absolute; right: 20px; top: 20px; background: var(--gradient); color: white; font-size: 9px; padding: 5px 8px; border-radius: 20px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; }
+    .price-card h3 { margin-bottom: 6px; }
+    .price-card > p { color: var(--muted); font-size: 13px; min-height: 40px; }
+    .price { margin: 20px 0; font-family: Manrope; }
+    .price strong { font-size: 42px; letter-spacing: -.06em; }
+    .price span { color: var(--muted); font-size: 13px; }
+    .features-list { list-style: none; padding: 0; margin: 0 0 26px; display: grid; gap: 12px; flex: 1; }
+    .features-list li { display: flex; gap: 9px; color: var(--muted); font-size: 13px; }
+    .features-list svg { width: 16px; color: var(--green); flex-shrink: 0; margin-top: 2px; }
+    .faq-list { max-width: 780px; margin: auto; }
+    .faq-list details { border-bottom: 1px solid var(--border); }
+    .faq-list summary { list-style: none; cursor: pointer; padding: 22px 4px; font-weight: 600; display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+    .faq-list summary::-webkit-details-marker { display: none; }
+    .faq-list summary::after { content: "+"; color: var(--muted); font-size: 22px; font-weight: 400; }
+    .faq-list details[open] summary::after { content: "−"; }
+    .faq-list details p { color: var(--muted); padding: 0 35px 22px 4px; margin: 0; font-size: 14px; }
+    .footer { border-top: 1px solid var(--border); padding: 65px 0 25px; background: var(--bg-soft); }
+    .footer-grid { display: grid; grid-template-columns: 1.7fr repeat(3,1fr); gap: 50px; }
+    .footer-about p { color: var(--muted); font-size: 13px; max-width: 300px; margin-top: 17px; }
+    .footer-col h4 { font-size: 13px; margin-bottom: 16px; }
+    .footer-col a { display: block; color: var(--muted); font-size: 13px; margin: 10px 0; }
+    .footer-col a:hover { color: var(--text); }
+    .footer-bottom { border-top: 1px solid var(--border); margin-top: 45px; padding-top: 22px; display: flex; justify-content: space-between; gap: 20px; color: var(--subtle); font-size: 12px; }
+
+    /* Application shell */
+    #app { display: none; min-height: 100vh; }
+    .sidebar { width: var(--sidebar); position: fixed; z-index: 45; inset: 0 auto 0 0; background: var(--bg-soft); border-right: 1px solid var(--border); display: flex; flex-direction: column; padding: 20px 14px 14px; }
+    .sidebar .logo { padding: 0 9px; margin-bottom: 25px; font-size: 18px; }
+    .sidebar .logo-mark { width: 31px; height: 31px; border-radius: 10px; }
+    .workspace-switch { margin: 0 4px 17px; border: 1px solid var(--border); background: var(--surface); border-radius: 11px; padding: 10px; display: flex; align-items: center; gap: 9px; }
+    .workspace-avatar { width: 29px; height: 29px; background: rgba(130,103,245,.16); color: #b49aff; border-radius: 8px; display: grid; place-items: center; font-weight: 800; font-size: 12px; }
+    .workspace-switch div:nth-child(2) { min-width: 0; flex: 1; }
+    .workspace-switch b { display: block; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .workspace-switch small { color: var(--subtle); font-size: 10px; }
+    .workspace-switch > svg { width: 14px; color: var(--subtle); }
+    .side-label { padding: 10px 11px 7px; color: var(--subtle); font-size: 9px; font-weight: 800; text-transform: uppercase; letter-spacing: .12em; }
+    .side-nav { display: grid; gap: 3px; }
+    .side-link { display: flex; align-items: center; gap: 11px; padding: 10px 11px; border: 0; background: none; border-radius: 10px; color: var(--muted); font-size: 13px; font-weight: 500; text-align: left; width: 100%; transition: .15s; }
+    .side-link svg { width: 17px; height: 17px; }
+    .side-link:hover { color: var(--text); background: var(--surface); }
+    .side-link.active { color: #b5a1ff; background: rgba(130,103,245,.11); font-weight: 700; }
+    .side-link .nav-count { margin-left: auto; background: var(--surface-3); color: var(--subtle); font-size: 9px; padding: 2px 6px; border-radius: 6px; }
+    .sidebar-bottom { margin-top: auto; }
+    .upgrade-card { margin: 12px 3px; padding: 15px; border-radius: 13px; background: linear-gradient(145deg,rgba(130,103,245,.15),rgba(77,141,255,.06)); border: 1px solid rgba(130,103,245,.18); }
+    .upgrade-card svg { width: 19px; color: #b39bfa; margin-bottom: 9px; }
+    .upgrade-card b { font-size: 12px; display: block; }
+    .upgrade-card p { font-size: 10px; color: var(--muted); margin: 4px 0 10px; }
+    .upgrade-card button { width: 100%; padding: 7px; font-size: 11px; }
+    .side-user { display: flex; align-items: center; gap: 9px; padding: 10px 7px 2px; border-top: 1px solid var(--border); }
+    .side-user .avatar { width: 32px; height: 32px; font-size: 11px; }
+    .side-user-info { min-width: 0; flex: 1; }
+    .side-user-info b { display: block; font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .side-user-info small { color: var(--subtle); font-size: 9px; }
+    .side-user button { border: 0; background: none; color: var(--subtle); padding: 5px; }
+    .side-user button:hover { color: var(--text); }
+    .side-user button svg { width: 16px; }
+    .app-main { margin-left: var(--sidebar); min-height: 100vh; }
+    .topbar { height: 68px; padding: 0 30px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 15px; position: sticky; top: 0; z-index: 35; background: color-mix(in srgb,var(--bg) 88%,transparent); backdrop-filter: blur(18px); }
+    .topbar-title { min-width: 0; }
+    .topbar-title b { font-family: Manrope; font-size: 14px; display: block; }
+    .topbar-title small { display: block; color: var(--subtle); font-size: 10px; }
+    .topbar-actions { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+    .search-trigger { width: 220px; height: 37px; border: 1px solid var(--border); background: var(--surface); border-radius: 10px; display: flex; align-items: center; gap: 8px; padding: 0 10px; color: var(--subtle); font-size: 11px; }
+    .search-trigger svg { width: 15px; }
+    .search-trigger kbd { margin-left: auto; border: 1px solid var(--border); border-radius: 5px; padding: 1px 5px; font-size: 9px; font-family: inherit; }
+    .notification-wrap { position: relative; }
+    .notification-dot { position: absolute; width: 7px; height: 7px; border-radius: 50%; background: #ef7188; top: 8px; right: 8px; border: 2px solid var(--bg); }
+    .notification-panel { display: none; position: absolute; right: 0; top: 47px; width: 330px; background: var(--surface); border: 1px solid var(--border-strong); border-radius: 15px; box-shadow: var(--shadow); overflow: hidden; }
+    .notification-panel.open { display: block; }
+    .notification-head { display: flex; justify-content: space-between; align-items: center; padding: 15px 17px; border-bottom: 1px solid var(--border); }
+    .notification-head b { font-size: 13px; }
+    .notification-list { max-height: 320px; overflow: auto; }
+    .notification-item { padding: 14px 17px; display: flex; gap: 11px; border-bottom: 1px solid var(--border); }
+    .notification-item.unread { background: rgba(130,103,245,.04); }
+    .notification-item > svg { width: 16px; color: #a88ffb; flex-shrink: 0; margin-top: 2px; }
+    .notification-item b { display: block; font-size: 12px; }
+    .notification-item p { margin: 2px 0; color: var(--muted); font-size: 11px; }
+    .notification-item small { color: var(--subtle); font-size: 9px; }
+    .mobile-only { display: none; }
+    .app-content { padding: 28px 30px 50px; max-width: 1600px; margin: auto; }
+    .view { display: none; animation: viewIn .3s ease; }
+    .view.active { display: block; }
+    @keyframes viewIn { from { opacity: 0; transform: translateY(5px); } }
+    .welcome-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 23px; }
+    .welcome-row h1 { font-size: 27px; letter-spacing: -.04em; margin: 3px 0 5px; }
+    .welcome-row p { color: var(--muted); font-size: 13px; margin: 0; }
+    .date-label { color: #a893f6 !important; font-size: 10px !important; text-transform: uppercase; letter-spacing: .09em; font-weight: 700; }
+    .dashboard-prompt { padding: 8px 9px 8px 17px; display: flex; align-items: center; gap: 12px; border-radius: 15px; margin-bottom: 13px; background: linear-gradient(110deg,rgba(130,103,245,.07),transparent),var(--surface); }
+    .dashboard-prompt > svg { color: #a78cf8; width: 21px; }
+    .dashboard-prompt input { flex: 1; min-width: 0; height: 43px; background: none; border: 0; outline: 0; color: var(--text); font-size: 14px; }
+    .dashboard-prompt input::placeholder { color: var(--subtle); }
+    .prompt-suggestions { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 25px; }
+    .prompt-chip { border: 1px solid var(--border); background: var(--surface); color: var(--muted); border-radius: 30px; padding: 6px 11px; font-size: 10px; }
+    .prompt-chip:hover { color: var(--text); border-color: var(--border-strong); }
+    .stats-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; margin-bottom: 18px; }
+    .stat-card { padding: 18px; display: flex; align-items: center; gap: 13px; }
+    .stat-icon { width: 40px; height: 40px; border-radius: 12px; background: rgba(130,103,245,.1); color: #ad96ff; display: grid; place-items: center; }
+    .stat-icon svg { width: 19px; }
+    .stat-card:nth-child(2) .stat-icon { background: rgba(77,141,255,.1); color: #72afff; }
+    .stat-card:nth-child(3) .stat-icon { background: rgba(70,207,154,.1); color: #58d3a5; }
+    .stat-card:nth-child(4) .stat-icon { background: rgba(246,187,92,.1); color: #f4bd68; }
+    .stat-info small { color: var(--muted); font-size: 10px; display: block; }
+    .stat-info strong { font-family: Manrope; font-size: 22px; line-height: 1.2; }
+    .stat-info span { font-size: 9px; color: var(--green); margin-left: 5px; }
+    .dashboard-grid { display: grid; grid-template-columns: repeat(12,1fr); gap: 17px; }
+    .span-8 { grid-column: span 8; }
+    .span-4 { grid-column: span 4; }
+    .span-6 { grid-column: span 6; }
+    .span-12 { grid-column: span 12; }
+    .app-tools-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; }
+    .app-tool { border: 1px solid var(--border); background: var(--surface-2); border-radius: 12px; padding: 14px; text-align: left; position: relative; transition: .2s; }
+    .app-tool:hover { border-color: rgba(143,116,246,.35); transform: translateY(-2px); }
+    .app-tool-top { display: flex; justify-content: space-between; align-items: flex-start; }
+    .app-tool .tool-icon { width: 34px; height: 34px; border-radius: 10px; margin-bottom: 11px; }
+    .app-tool .tool-icon svg { width: 17px; }
+    .app-tool b { font-size: 11px; display: block; padding-right: 10px; }
+    .app-tool small { font-size: 9px; color: var(--muted); }
+    .fav-btn { border: 0; background: none; color: var(--subtle); padding: 2px; position: absolute; right: 10px; top: 10px; }
+    .fav-btn svg { width: 13px; height: 13px; }
+    .fav-btn.active { color: #f3bc5e; }
+    .fav-btn.active svg { fill: currentColor; }
+    .usage-chart { height: 150px; display: flex; align-items: flex-end; gap: 9px; padding-top: 20px; }
+    .usage-bar-wrap { flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 7px; }
+    .usage-bar { width: 100%; max-width: 23px; min-height: 7px; border-radius: 6px 6px 3px 3px; background: linear-gradient(180deg,#8b70ed,#51589d); opacity: .75; transition: height .4s; }
+    .usage-bar-wrap:last-child .usage-bar { opacity: 1; background: var(--gradient); }
+    .usage-bar-wrap small { color: var(--subtle); font-size: 8px; }
+    .usage-total { display: flex; justify-content: space-between; color: var(--muted); font-size: 10px; margin-top: 13px; }
+    .recent-list { display: grid; gap: 4px; }
+    .recent-item { display: flex; align-items: center; gap: 11px; padding: 10px 8px; border-radius: 10px; width: 100%; border: 0; background: none; text-align: left; }
+    .recent-item:hover { background: var(--surface-2); }
+    .recent-item-icon { width: 32px; height: 32px; border-radius: 9px; background: var(--surface-3); display: grid; place-items: center; color: var(--muted); flex-shrink: 0; }
+    .recent-item-icon svg { width: 14px; }
+    .recent-item-info { flex: 1; min-width: 0; }
+    .recent-item-info b { font-size: 11px; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .recent-item-info small { color: var(--subtle); font-size: 9px; }
+    .recent-item > svg { width: 14px; color: var(--subtle); }
+    .mini-task { display: flex; align-items: center; gap: 9px; padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 11px; }
+    .mini-task:last-child { border: 0; }
+    .mini-task input { accent-color: var(--primary); }
+    .mini-task.done span { text-decoration: line-through; color: var(--subtle); }
+    .mini-task span { flex: 1; }
+    .priority { width: 6px; height: 6px; border-radius: 50%; background: var(--green); }
+    .priority.high { background: var(--red); }
+    .priority.medium { background: var(--amber); }
+
+    /* Forms */
+    .field { display: grid; gap: 7px; margin-bottom: 15px; }
+    .field label { font-size: 11px; font-weight: 700; color: var(--muted); }
+    .input, .select, .textarea { width: 100%; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); border-radius: 10px; padding: 11px 12px; outline: none; font-size: 13px; transition: border .2s, box-shadow .2s; }
+    .input:focus, .select:focus, .textarea:focus { border-color: rgba(143,116,246,.6); box-shadow: 0 0 0 3px rgba(130,103,245,.08); }
+    .input::placeholder, .textarea::placeholder { color: var(--subtle); }
+    .textarea { resize: vertical; min-height: 110px; line-height: 1.6; }
+    .select { appearance: auto; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .form-note { color: var(--subtle); font-size: 10px; line-height: 1.5; }
+    .code-font { font-family: "JetBrains Mono",monospace; font-size: 12px !important; }
+
+    /* Chat */
+    .chat-shell { display: grid; grid-template-columns: 225px minmax(0,1fr); height: calc(100vh - 124px); min-height: 590px; overflow: hidden; }
+    .conversation-pane { border-right: 1px solid var(--border); padding: 14px; display: flex; flex-direction: column; background: var(--bg-soft); }
+    .conversation-pane .btn { width: 100%; margin-bottom: 13px; }
+    .conversation-list { overflow-y: auto; display: grid; gap: 3px; }
+    .conversation-item { display: flex; align-items: center; gap: 7px; border-radius: 9px; padding: 9px; color: var(--muted); font-size: 11px; cursor: pointer; }
+    .conversation-item:hover, .conversation-item.active { background: var(--surface-2); color: var(--text); }
+    .conversation-item > svg { width: 14px; flex-shrink: 0; }
+    .conversation-item span { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .conversation-item button { border: 0; background: none; color: var(--subtle); padding: 2px; opacity: 0; }
+    .conversation-item:hover button { opacity: 1; }
+    .conversation-item button svg { width: 12px; }
+    .chat-main { display: flex; flex-direction: column; min-width: 0; }
+    .chat-header { min-height: 59px; border-bottom: 1px solid var(--border); display: flex; align-items: center; padding: 9px 17px; gap: 10px; }
+    .chat-header-info { min-width: 0; flex: 1; }
+    .chat-header-info b { display: block; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .chat-header-info small { color: var(--green); font-size: 9px; display: flex; align-items: center; gap: 4px; }
+    .chat-header-info small::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--green); }
+    .chat-actions { display: flex; gap: 4px; }
+    .chat-actions .icon-btn { width: 31px; height: 31px; border: 0; background: none; }
+    .messages { flex: 1; overflow-y: auto; padding: 25px clamp(15px,4vw,55px); scroll-behavior: smooth; }
+    .chat-welcome { max-width: 670px; margin: 7vh auto 0; text-align: center; }
+    .chat-welcome-logo { width: 62px; height: 62px; border-radius: 20px; margin: 0 auto 18px; display: grid; place-items: center; background: conic-gradient(from 210deg,#5d8cff,#8c64f4,#d08cff,#5d8cff); box-shadow: 0 12px 40px rgba(121,93,238,.28); }
+    .chat-welcome-logo svg { width: 30px; color: white; }
+    .chat-welcome h2 { font-size: 25px; letter-spacing: -.04em; margin-bottom: 8px; }
+    .chat-welcome > p { color: var(--muted); font-size: 13px; }
+    .chat-suggestions { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 25px; text-align: left; }
+    .chat-suggestion { padding: 13px; background: var(--surface); border: 1px solid var(--border); border-radius: 11px; color: var(--muted); font-size: 11px; }
+    .chat-suggestion:hover { border-color: rgba(143,116,246,.4); color: var(--text); }
+    .chat-suggestion svg { width: 14px; color: #ac93fa; margin-bottom: 7px; }
+    .message { display: flex; gap: 12px; margin-bottom: 25px; max-width: 850px; margin-left: auto; margin-right: auto; }
+    .message-avatar { width: 29px; height: 29px; border-radius: 9px; background: var(--surface-3); display: grid; place-items: center; flex-shrink: 0; font-size: 10px; font-weight: 800; }
+    .message.assistant .message-avatar { background: var(--gradient); color: white; }
+    .message-body { min-width: 0; flex: 1; }
+    .message-meta { display: flex; align-items: center; gap: 8px; margin-bottom: 5px; }
+    .message-meta b { font-size: 11px; }
+    .message-meta time { color: var(--subtle); font-size: 9px; }
+    .message-content { font-size: 13px; line-height: 1.75; color: var(--text); overflow-wrap: anywhere; }
+    .message.user .message-content { background: var(--surface-2); border: 1px solid var(--border); padding: 10px 13px; border-radius: 4px 13px 13px 13px; display: inline-block; }
+    .message-content > :first-child { margin-top: 0; }
+    .message-content > :last-child { margin-bottom: 0; }
+    .message-content p { margin: 0 0 10px; }
+    .message-content ul,.message-content ol { padding-left: 21px; }
+    .message-content a { color: #a58cff; text-decoration: underline; }
+    .message-content pre { background: #090c17; border: 1px solid var(--border); border-radius: 11px; padding: 15px; overflow-x: auto; margin: 12px 0; }
+    html[data-theme="light"] .message-content pre { background: #111525; color: #e8ebff; }
+    .message-content code { font-family: "JetBrains Mono",monospace; font-size: 11px; }
+    .message-content :not(pre) > code { background: rgba(130,103,245,.12); color: #b7a1ff; padding: 2px 5px; border-radius: 5px; }
+    .message-actions { display: flex; gap: 5px; margin-top: 7px; opacity: 0; transition: opacity .2s; }
+    .message:hover .message-actions { opacity: 1; }
+    .message-actions button { border: 0; background: none; color: var(--subtle); padding: 4px; display: flex; align-items: center; gap: 4px; font-size: 9px; }
+    .message-actions button:hover { color: var(--text); }
+    .message-actions svg { width: 12px; height: 12px; }
+    .typing { display: inline-flex; gap: 4px; padding: 8px 0; }
+    .typing i { width: 6px; height: 6px; border-radius: 50%; background: var(--muted); animation: typing 1s infinite; }
+    .typing i:nth-child(2) { animation-delay: .15s; }
+    .typing i:nth-child(3) { animation-delay: .3s; }
+    @keyframes typing { 0%,60%,100% { transform: translateY(0); opacity: .4; } 30% { transform: translateY(-4px); opacity: 1; } }
+    .composer-wrap { padding: 10px clamp(15px,4vw,55px) 18px; }
+    .composer { max-width: 850px; margin: auto; border: 1px solid var(--border-strong); border-radius: 14px; background: var(--surface); padding: 9px; box-shadow: var(--shadow-sm); }
+    .composer:focus-within { border-color: rgba(143,116,246,.55); }
+    .composer textarea { width: 100%; min-height: 43px; max-height: 150px; resize: none; border: 0; outline: 0; background: none; color: var(--text); padding: 10px; font-size: 12px; line-height: 1.5; }
+    .composer-bottom { display: flex; align-items: center; justify-content: space-between; }
+    .composer-hint { color: var(--subtle); font-size: 9px; padding-left: 8px; }
+    .send-btn { width: 34px; height: 34px; border: 0; border-radius: 10px; background: var(--gradient); color: white; display: grid; place-items: center; }
+    .send-btn:disabled { opacity: .45; cursor: not-allowed; }
+    .send-btn svg { width: 16px; }
+
+    /* Tool workspaces */
+    .workspace-head { display: flex; align-items: center; justify-content: space-between; gap: 15px; margin-bottom: 22px; }
+    .workspace-head h1 { font-size: 25px; letter-spacing: -.04em; margin: 0 0 4px; }
+    .workspace-head p { color: var(--muted); font-size: 12px; margin: 0; }
+    .workspace-head-icon { width: 43px; height: 43px; border-radius: 13px; display: grid; place-items: center; background: rgba(130,103,245,.11); color: #ac93fa; }
+    .workspace-head-icon svg { width: 21px; }
+    .workspace-title { display: flex; align-items: center; gap: 12px; }
+    .documents-layout { display: grid; grid-template-columns: 260px minmax(0,1fr); gap: 17px; min-height: 600px; }
+    .document-sidebar { padding: 15px; }
+    .upload-zone { border: 1px dashed var(--border-strong); border-radius: 12px; padding: 22px 12px; text-align: center; background: var(--surface-2); transition: .2s; cursor: pointer; }
+    .upload-zone:hover,.upload-zone.dragging { border-color: #9172ed; background: rgba(130,103,245,.06); }
+    .upload-zone svg { width: 25px; color: #ad96ff; margin: 0 auto 8px; }
+    .upload-zone b { font-size: 11px; display: block; }
+    .upload-zone p { font-size: 9px; color: var(--muted); margin: 4px 0 0; }
+    .document-list { margin-top: 13px; display: grid; gap: 5px; }
+    .document-item { display: flex; align-items: center; gap: 8px; border: 1px solid transparent; border-radius: 9px; padding: 9px; cursor: pointer; }
+    .document-item:hover,.document-item.active { background: var(--surface-2); border-color: var(--border); }
+    .document-item > svg { width: 16px; color: #83aef5; flex-shrink: 0; }
+    .document-item div { flex: 1; min-width: 0; }
+    .document-item b { font-size: 10px; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .document-item small { font-size: 8px; color: var(--subtle); }
+    .document-item button { border: 0; background: none; color: var(--subtle); padding: 3px; }
+    .document-item button svg { width: 12px; }
+    .document-main { padding: 25px; min-width: 0; }
+    .document-empty { height: 100%; min-height: 480px; display: grid; place-items: center; text-align: center; }
+    .document-empty > div > svg { width: 45px; height: 45px; color: var(--surface-3); margin: 0 auto 15px; }
+    .document-empty h3 { margin-bottom: 7px; }
+    .document-empty p { color: var(--muted); font-size: 12px; max-width: 340px; }
+    .doc-title-row { display: flex; gap: 12px; align-items: flex-start; border-bottom: 1px solid var(--border); padding-bottom: 17px; margin-bottom: 20px; }
+    .doc-title-row > svg { color: #83aef5; width: 24px; }
+    .doc-title-row h2 { font-size: 18px; margin: 0 0 3px; overflow-wrap: anywhere; }
+    .doc-title-row p { font-size: 10px; color: var(--muted); margin: 0; }
+    .analysis-section { margin-bottom: 23px; }
+    .analysis-section h3 { font-size: 13px; display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .analysis-section h3 svg { width: 15px; color: #ad96ff; }
+    .analysis-section p,.analysis-section li { font-size: 12px; color: var(--muted); line-height: 1.75; }
+    .analysis-section ul { padding-left: 19px; margin-bottom: 0; }
+    .key-point { padding: 10px 12px; background: var(--surface-2); border-left: 2px solid #8a70e8; border-radius: 0 8px 8px 0; margin-bottom: 7px; font-size: 11px; color: var(--muted); }
+    .doc-question { display: flex; gap: 8px; margin-top: 12px; }
+    .doc-question .input { flex: 1; }
+    .doc-answer { margin-top: 13px; border: 1px solid var(--border); background: var(--surface-2); border-radius: 11px; padding: 14px; }
+    .doc-answer p { font-size: 11px; color: var(--muted); white-space: pre-wrap; }
+    .coding-layout { display: grid; grid-template-columns: minmax(300px,.85fr) minmax(350px,1.15fr); gap: 17px; }
+    .code-editor { min-height: 270px; resize: vertical; line-height: 1.65; tab-size: 2; }
+    .output-panel { min-height: 490px; max-height: 700px; overflow: auto; }
+    .output-placeholder { min-height: 400px; display: grid; place-items: center; text-align: center; color: var(--subtle); }
+    .output-placeholder svg { width: 37px; height: 37px; margin: 0 auto 12px; opacity: .5; }
+    .output-placeholder p { font-size: 11px; }
+    .creative-layout { display: grid; grid-template-columns: 330px minmax(0,1fr); gap: 17px; }
+    .creation-result { min-height: 330px; border: 1px dashed var(--border-strong); border-radius: 13px; display: grid; place-items: center; overflow: hidden; background: var(--surface-2); position: relative; }
+    .creation-result svg.generated-art { width: 100%; height: 100%; max-height: 420px; }
+    .creation-result img { width: 100%; height: 100%; max-height: 420px; object-fit: cover; }
+    .creation-text { padding: 28px; white-space: pre-wrap; font-size: 14px; line-height: 1.8; width: 100%; }
+    .creation-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; }
+    .gallery { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-top: 18px; }
+    .creation-card { overflow: hidden; }
+    .creation-preview { height: 140px; background: var(--surface-3); display: grid; place-items: center; overflow: hidden; }
+    .creation-preview svg { width: 100%; height: 100%; }
+    .creation-preview img { width: 100%; height: 100%; object-fit: cover; }
+    .creation-preview > svg.lucide { width: 28px; color: var(--muted); }
+    .creation-card-info { padding: 12px; }
+    .creation-card-info b { font-size: 10px; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .creation-card-info small { color: var(--subtle); font-size: 8px; }
+    .creation-card-actions { display: flex; justify-content: space-between; margin-top: 9px; }
+    .creation-card-actions button { border: 0; background: none; color: var(--muted); padding: 2px; }
+    .creation-card-actions button svg { width: 13px; }
+    .language-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 17px; }
+    .language-panel { padding: 22px; min-height: 420px; }
+    .language-toolbar { display: flex; align-items: center; gap: 8px; margin-bottom: 15px; }
+    .language-toolbar .select { flex: 1; }
+    .swap-btn { flex-shrink: 0; }
+    .language-output { min-height: 230px; padding: 16px; border: 1px solid var(--border); border-radius: 11px; background: var(--surface-2); font-size: 14px; line-height: 1.8; white-space: pre-wrap; }
+    .language-placeholder { color: var(--subtle); }
+    .productivity-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 17px; }
+    .task-form { display: grid; grid-template-columns: 1fr 135px 110px auto; gap: 8px; margin-bottom: 17px; }
+    .task-list { display: grid; gap: 6px; }
+    .task-item { display: flex; align-items: center; gap: 10px; padding: 11px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2); }
+    .task-item input { accent-color: var(--primary); width: 15px; height: 15px; }
+    .task-item-info { flex: 1; min-width: 0; }
+    .task-item-info b { font-size: 11px; display: block; }
+    .task-item-info small { font-size: 9px; color: var(--subtle); }
+    .task-item.done .task-item-info b { text-decoration: line-through; color: var(--subtle); }
+    .task-priority { font-size: 8px; padding: 3px 6px; border-radius: 6px; background: rgba(70,207,154,.09); color: var(--green); }
+    .task-priority.high { background: rgba(240,113,133,.09); color: var(--red); }
+    .task-priority.medium { background: rgba(246,187,92,.09); color: var(--amber); }
+    .task-item > button { border: 0; background: none; color: var(--subtle); padding: 4px; }
+    .task-item > button svg { width: 13px; }
+    .schedule { display: grid; gap: 0; }
+    .schedule-item { display: grid; grid-template-columns: 55px 1fr; gap: 10px; min-height: 48px; }
+    .schedule-item time { color: var(--subtle); font-size: 9px; padding-top: 3px; }
+    .schedule-item div { border-left: 1px solid var(--border-strong); padding: 0 0 15px 14px; position: relative; font-size: 11px; }
+    .schedule-item div::before { content: ""; position: absolute; width: 7px; height: 7px; border-radius: 50%; background: #9273ed; left: -4px; top: 3px; }
+    .schedule-item small { display: block; color: var(--subtle); font-size: 9px; }
+    .goal-item { margin-bottom: 16px; }
+    .goal-item > div:first-child { display: flex; justify-content: space-between; font-size: 11px; margin-bottom: 7px; }
+    .goal-item input { width: 100%; accent-color: var(--primary); }
+    .weekly-summary { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin-top: 15px; }
+    .weekly-stat { background: var(--surface-2); border-radius: 10px; padding: 12px; text-align: center; }
+    .weekly-stat strong { display: block; font-family: Manrope; font-size: 20px; }
+    .weekly-stat small { color: var(--subtle); font-size: 8px; }
+
+    /* Modals and notifications */
+    .modal { position: fixed; inset: 0; z-index: 100; background: rgba(4,6,14,.72); backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; padding: 20px; }
+    .modal.open { display: flex; animation: fadeIn .2s; }
+    @keyframes fadeIn { from { opacity: 0; } }
+    .modal-card { width: min(460px,100%); max-height: calc(100vh - 40px); overflow-y: auto; background: var(--surface); border: 1px solid var(--border-strong); border-radius: 20px; box-shadow: var(--shadow); padding: 27px; position: relative; }
+    .modal-card.wide { width: min(570px,100%); }
+    .modal-close { position: absolute; right: 16px; top: 16px; }
+    .modal-card h2 { font-size: 23px; letter-spacing: -.04em; margin-bottom: 6px; }
+    .modal-card > p { color: var(--muted); font-size: 12px; margin-bottom: 22px; }
+    .auth-logo { margin-bottom: 19px; }
+    .auth-switch { text-align: center; color: var(--muted); font-size: 11px; margin: 16px 0 0; }
+    .auth-switch button { border: 0; background: none; color: #ae97ff; font-weight: 700; }
+    .demo-divider { display: flex; align-items: center; gap: 10px; color: var(--subtle); font-size: 9px; margin: 17px 0; }
+    .demo-divider::before,.demo-divider::after { content: ""; height: 1px; background: var(--border); flex: 1; }
+    .settings-section { padding: 17px 0; border-top: 1px solid var(--border); }
+    .settings-section h3 { font-size: 13px; margin-bottom: 4px; }
+    .settings-section > p { color: var(--muted); font-size: 10px; margin-bottom: 14px; }
+    .toast-container { position: fixed; z-index: 150; right: 22px; bottom: 22px; display: grid; gap: 9px; }
+    .toast { background: var(--surface); border: 1px solid var(--border-strong); box-shadow: var(--shadow); border-radius: 12px; padding: 12px 16px; display: flex; align-items: center; gap: 9px; font-size: 12px; animation: toastIn .25s ease; max-width: 350px; }
+    .toast svg { width: 16px; color: var(--green); }
+    .toast.error svg { color: var(--red); }
+    @keyframes toastIn { from { opacity: 0; transform: translateY(10px); } }
+    .sidebar-overlay { display: none; }
+
+    @media (max-width: 1100px) {
+      .nav-links { display: none; }
+      .mobile-menu-btn { display: grid; }
+      .nav-links.mobile-open { display: flex; position: absolute; top: 68px; left: 20px; right: 20px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px; flex-direction: column; gap: 15px; box-shadow: var(--shadow); }
+      .tools-grid { grid-template-columns: repeat(2,1fr); }
+      .app-tools-grid { grid-template-columns: repeat(2,1fr); }
+      .stats-grid { grid-template-columns: repeat(2,1fr); }
+      .span-8,.span-4 { grid-column: span 12; }
+      .span-6 { grid-column: span 12; }
+      .search-trigger { width: 170px; }
+      .float-chip { display: none; }
+      .creative-layout { grid-template-columns: 280px 1fr; }
+      .gallery { grid-template-columns: repeat(2,1fr); }
+    }
+    @media (max-width: 820px) {
+      .section { padding: 75px 0; }
+      .hero { padding-top: 135px; min-height: auto; }
+      .hero h1 { font-size: clamp(42px,10vw,64px); }
+      .preview-body { grid-template-columns: 1fr; }
+      .preview-sidebar { display: none; }
+      .benefits-wrap { grid-template-columns: 1fr; gap: 35px; }
+      .testimonials,.pricing-grid { grid-template-columns: 1fr; }
+      .price-card > p { min-height: 0; }
+      .footer-grid { grid-template-columns: 1.5fr 1fr 1fr; }
+      .footer-about { grid-column: 1/-1; }
+      .sidebar { transform: translateX(-100%); transition: transform .25s; box-shadow: var(--shadow); }
+      .sidebar.open { transform: none; }
+      .sidebar-overlay { display: block; position: fixed; inset: 0; z-index: 42; background: rgba(0,0,0,.55); opacity: 0; pointer-events: none; transition: .2s; }
+      .sidebar-overlay.open { opacity: 1; pointer-events: auto; }
+      .app-main { margin-left: 0; }
+      .mobile-only { display: grid; }
+      .topbar { padding: 0 18px; }
+      .app-content { padding: 22px 18px 40px; }
+      .chat-shell { grid-template-columns: 1fr; height: calc(100vh - 110px); }
+      .conversation-pane { display: none; }
+      .documents-layout { grid-template-columns: 1fr; }
+      .document-sidebar { max-height: 330px; overflow: auto; }
+      .coding-layout { grid-template-columns: 1fr; }
+      .creative-layout { grid-template-columns: 1fr; }
+      .language-layout { grid-template-columns: 1fr; }
+      .productivity-grid { grid-template-columns: 1fr; }
+      .task-form { grid-template-columns: 1fr 1fr; }
+      .task-form .input:first-child { grid-column: 1/-1; }
+    }
+    @media (max-width: 560px) {
+      .container { width: min(100% - 28px,1180px); }
+      .nav-inner { height: 68px; }
+      .nav-actions .btn-ghost { display: none; }
+      .nav-actions .btn-primary { padding: 9px 12px; font-size: 12px; }
+      .hero { padding-top: 115px; }
+      .hero h1 { letter-spacing: -.055em; }
+      .hero-subtitle { font-size: 15px; }
+      .hero-prompt { padding-left: 12px; gap: 8px; }
+      .hero-prompt .btn { width: 42px; padding: 0; font-size: 0; }
+      .hero-prompt .btn svg { margin: 0; }
+      .hero-actions { flex-direction: column; }
+      .hero-actions .btn { width: 100%; }
+      .preview-main { padding: 18px; }
+      .preview-stats { gap: 6px; }
+      .preview-tools { grid-template-columns: repeat(2,1fr); }
+      .preview-tool:nth-child(n+5) { display: none; }
+      .preview-window { transform: none; }
+      .tools-grid { grid-template-columns: 1fr; }
+      .steps { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .footer-bottom { flex-direction: column; }
+      .topbar-title { display: none; }
+      .search-trigger { width: auto; flex: 1; }
+      .search-trigger kbd { display: none; }
+      .app-content { padding-inline: 13px; }
+      .welcome-row { align-items: flex-start; }
+      .welcome-row h1 { font-size: 23px; }
+      .welcome-row > .btn { padding: 9px; font-size: 0; }
+      .welcome-row > .btn svg { margin: 0; }
+      .stats-grid { gap: 9px; }
+      .stat-card { padding: 13px; gap: 9px; }
+      .stat-icon { width: 34px; height: 34px; }
+      .stat-info strong { font-size: 18px; }
+      .stat-info span { display: none; }
+      .app-tools-grid { grid-template-columns: 1fr 1fr; }
+      .dashboard-prompt .btn { padding: 10px; font-size: 0; }
+      .dashboard-prompt .btn svg { margin: 0; }
+      .messages { padding-inline: 14px; }
+      .chat-suggestions { grid-template-columns: 1fr; }
+      .message { gap: 8px; }
+      .message-avatar { width: 25px; height: 25px; }
+      .message-actions { opacity: 1; }
+      .composer-wrap { padding-inline: 10px; }
+      .composer-hint { display: none; }
+      .composer-bottom { justify-content: flex-end; }
+      .form-row { grid-template-columns: 1fr; gap: 0; }
+      .task-form { grid-template-columns: 1fr; }
+      .task-form .input:first-child { grid-column: auto; }
+      .gallery { grid-template-columns: 1fr; }
+      .notification-panel { position: fixed; left: 13px; right: 13px; top: 62px; width: auto; }
+      .toast-container { left: 14px; right: 14px; bottom: 14px; }
+      .toast { max-width: none; }
+    }
+  </style>
+</head>
+<body>
+  <div id="landing">
+    <nav class="landing-nav" id="landingNav">
+      <div class="container nav-inner">
+        <a href="#" class="logo" aria-label="AURA AI home"><span class="logo-mark"></span><span>AURA <span>AI</span></span></a>
+        <div class="nav-links" id="navLinks">
+          <a href="#features">Features</a><a href="#how-it-works">How it works</a><a href="#benefits">Why AURA</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
+        </div>
+        <div class="nav-actions">
+          <button class="icon-btn theme-toggle" aria-label="Toggle theme"><i data-lucide="sun"></i></button>
+          <button class="btn btn-ghost" data-auth="signin">Sign in</button>
+          <button class="btn btn-primary" data-auth="signup">Get started <i data-lucide="arrow-up-right"></i></button>
+          <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu"><i data-lucide="menu"></i></button>
+        </div>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div class="hero-grid-bg"></div>
+      <div class="container">
+        <div class="hero-content">
+          <div class="eyebrow"><i data-lucide="sparkles"></i> One Intelligence. Endless Possibilities.</div>
+          <h1>Your World.<br><span class="gradient-text">Powered by Intelligence.</span></h1>
+          <p class="hero-subtitle">Meet AURA AI — your intelligent digital life assistant for answers, documents, code, creativity, language, and everyday productivity.</p>
+          <form class="hero-prompt" id="heroPromptForm">
+            <i data-lucide="sparkles"></i>
+            <input id="heroPrompt" autocomplete="off" placeholder="Ask AURA anything, or describe what you want to create…" aria-label="Ask AURA AI">
+            <button class="btn btn-primary" type="submit">Ask AURA <i data-lucide="arrow-up"></i></button>
+          </form>
+          <div class="hero-actions">
+            <button class="btn btn-primary" data-auth="signup">Get Started <i data-lucide="arrow-right"></i></button>
+            <a class="btn btn-secondary" href="#features"><i data-lucide="layout-grid"></i> Explore Features</a>
+          </div>
+          <div class="hero-note"><i data-lucide="shield-check"></i> No credit card required · Your workspace stays in your browser</div>
+        </div>
+        <div class="hero-preview reveal">
+          <div class="preview-glow"></div>
+          <div class="float-chip one"><i data-lucide="check-circle-2"></i> Document summarized</div>
+          <div class="float-chip two"><i data-lucide="wand-sparkles"></i> Ideas generated in seconds</div>
+          <div class="preview-window">
+            <div class="preview-top"><span class="window-dot"></span><span class="window-dot"></span><span class="window-dot"></span><div class="preview-address"></div></div>
+            <div class="preview-body">
+              <aside class="preview-sidebar">
+                <div class="logo preview-logo"><span class="logo-mark"></span><span>AURA <span>AI</span></span></div>
+                <div class="preview-nav-item active"><i data-lucide="layout-dashboard"></i> Dashboard</div>
+                <div class="preview-nav-item"><i data-lucide="message-square"></i> AI Assistant</div>
+                <div class="preview-nav-item"><i data-lucide="file-text"></i> Documents</div>
+                <div class="preview-nav-item"><i data-lucide="code-2"></i> Coding</div>
+                <div class="preview-nav-item"><i data-lucide="palette"></i> Creative Studio</div>
+                <div class="preview-nav-item"><i data-lucide="languages"></i> Language</div>
+              </aside>
+              <div class="preview-main">
+                <div class="preview-welcome">Good morning, Alex 👋</div>
+                <div class="preview-sub">What would you like to accomplish today?</div>
+                <div class="preview-chatbox"><i data-lucide="sparkles"></i> Ask AURA anything… <span class="preview-send"><i data-lucide="arrow-up"></i></span></div>
+                <div class="preview-stats">
+                  <div class="preview-stat"><small>Conversations</small><strong>24</strong></div>
+                  <div class="preview-stat"><small>Documents</small><strong>12</strong></div>
+                  <div class="preview-stat"><small>Time saved</small><strong>6.4h</strong></div>
+                </div>
+                <div class="preview-tools">
+                  <div class="preview-tool"><i data-lucide="message-square"></i><b>Smart Assistant</b><small>Think, learn, solve</small></div>
+                  <div class="preview-tool"><i data-lucide="file-search"></i><b>Documents</b><small>Understand anything</small></div>
+                  <div class="preview-tool"><i data-lucide="code-2"></i><b>Coding</b><small>Build better, faster</small></div>
+                  <div class="preview-tool"><i data-lucide="palette"></i><b>Creative</b><small>Imagine and create</small></div>
+                  <div class="preview-tool"><i data-lucide="languages"></i><b>Language</b><small>Connect across borders</small></div>
+                  <div class="preview-tool"><i data-lucide="check-square"></i><b>Productivity</b><small>Make time count</small></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="logo-strip container reveal">
+      ONE WORKSPACE, BUILT FOR EVERY AMBITION
+      <div class="audience-list">
+        <span><i data-lucide="graduation-cap"></i> Students</span><span><i data-lucide="briefcase"></i> Professionals</span><span><i data-lucide="rocket"></i> Entrepreneurs</span><span><i data-lucide="code-2"></i> Developers</span><span><i data-lucide="users"></i> Everyday life</span>
+      </div>
+    </div>
+
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head reveal"><div class="eyebrow"><i data-lucide="layout-grid"></i> Intelligent tools</div><h2>Everything you need.<br>One intelligent workspace.</h2><p>Move from idea to outcome without switching between disconnected apps.</p></div>
+        <div class="tools-grid" id="landingTools"></div>
+      </div>
+    </section>
+
+    <section class="section" id="how-it-works">
+      <div class="container">
+        <div class="section-head reveal"><div class="eyebrow"><i data-lucide="workflow"></i> Simple by design</div><h2>From thought to done.</h2><p>AURA keeps the technology out of your way, so you can focus on what matters.</p></div>
+        <div class="steps">
+          <article class="step card reveal"><div class="step-number">01</div><h3>Ask or choose a tool</h3><p>Start with a natural-language request, upload a document, paste code, or choose a focused workspace.</p></article>
+          <article class="step card reveal"><div class="step-number">02</div><h3>Create with intelligence</h3><p>AURA understands the context, works with your content, and streams a clear, useful response.</p></article>
+          <article class="step card reveal"><div class="step-number">03</div><h3>Refine and make it yours</h3><p>Ask follow-up questions, iterate on the result, save your work, and return whenever you need it.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="benefits">
+      <div class="container benefits-wrap">
+        <div class="benefits-copy reveal">
+          <div class="eyebrow"><i data-lucide="zap"></i> Why AURA</div>
+          <h2>Less busywork.<br>More <span class="gradient-text">brilliant work.</span></h2>
+          <p>A thoughtfully connected experience that helps you learn faster, work smarter, and bring your ideas to life.</p>
+          <div class="benefit-list">
+            <div class="benefit-item"><span class="benefit-check"><i data-lucide="check"></i></span><div><b>Context stays connected</b><p>Conversations, documents, and creations remain organized in your personal workspace.</p></div></div>
+            <div class="benefit-item"><span class="benefit-check"><i data-lucide="check"></i></span><div><b>Clarity at every step</b><p>Readable answers, transparent document sources, and beginner-friendly explanations.</p></div></div>
+            <div class="benefit-item"><span class="benefit-check"><i data-lucide="check"></i></span><div><b>Private by default</b><p>This demo keeps your workspace in local browser storage. Connect your own AI endpoint when ready.</p></div></div>
+            <div class="benefit-item"><span class="benefit-check"><i data-lucide="check"></i></span><div><b>Made for every screen</b><p>A fast, focused experience across desktop, tablet, and mobile devices.</p></div></div>
+          </div>
+        </div>
+        <div class="intelligence-panel card reveal">
+          <div class="aura-orbit"><div class="orbit-ring"></div><div class="orbit-ring"></div><div class="aura-core"></div><span class="orbit-label l1">Understand</span><span class="orbit-label l2">Create</span><span class="orbit-label l3">Achieve</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="testimonials">
+      <div class="container">
+        <div class="section-head reveal"><div class="eyebrow"><i data-lucide="heart"></i> Made for people</div><h2>A little more possible, every day.</h2><p>Illustrative stories showing how different people can use AURA.</p></div>
+        <div class="testimonials">
+          <article class="testimonial card reveal"><span class="sample-label">Sample testimonial</span><div class="stars">★★★★★</div><blockquote>“AURA turns dense lecture notes into clear takeaways, then helps me test my understanding with follow-up questions.”</blockquote><div class="person"><span class="avatar">SM</span><div><b>Sample: Sarah M.</b><small>University student</small></div></div></article>
+          <article class="testimonial card reveal"><span class="sample-label">Sample testimonial</span><div class="stars">★★★★★</div><blockquote>“I can move from a rough product idea to positioning, launch copy, and a weekly plan without losing momentum.”</blockquote><div class="person"><span class="avatar" style="background:linear-gradient(135deg,#397d79,#4762a0)">DK</span><div><b>Sample: David K.</b><small>Startup founder</small></div></div></article>
+          <article class="testimonial card reveal"><span class="sample-label">Sample testimonial</span><div class="stars">★★★★★</div><blockquote>“The coding workspace explains unfamiliar patterns patiently and gives me a clean starting point for new features.”</blockquote><div class="person"><span class="avatar" style="background:linear-gradient(135deg,#8d5e76,#67529f)">AR</span><div><b>Sample: Amina R.</b><small>Software developer</small></div></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="pricing">
+      <div class="container">
+        <div class="section-head reveal"><div class="eyebrow"><i data-lucide="badge-dollar-sign"></i> Simple pricing</div><h2>Start free. Grow without limits.</h2><p>Choose the space that fits your ambitions. Change or cancel at any time.</p><div class="billing-toggle"><button class="active" data-billing="monthly">Monthly</button><button data-billing="yearly">Yearly <span>Save 20%</span></button></div></div>
+        <div class="pricing-grid">
+          <article class="price-card card reveal"><h3>Explorer</h3><p>For curiosity, learning, and everyday assistance.</p><div class="price"><strong>$0</strong> <span>/ forever</span></div><ul class="features-list"><li><i data-lucide="check"></i>Smart AI conversations</li><li><i data-lucide="check"></i>Core language and coding tools</li><li><i data-lucide="check"></i>3 document sessions</li><li><i data-lucide="check"></i>Personal tasks and goals</li></ul><button class="btn btn-secondary" data-auth="signup" data-plan="Explorer">Start for free</button></article>
+          <article class="price-card card featured reveal"><span class="popular">Most popular</span><h3>Pro</h3><p>For professionals who want to do their best work.</p><div class="price"><strong class="price-value" data-monthly="$12" data-yearly="$9">$12</strong> <span>/ month</span></div><ul class="features-list"><li><i data-lucide="check"></i>Everything in Explorer</li><li><i data-lucide="check"></i>Unlimited conversations</li><li><i data-lucide="check"></i>Advanced document intelligence</li><li><i data-lucide="check"></i>AI image generation</li><li><i data-lucide="check"></i>Priority responses</li></ul><button class="btn btn-primary" data-auth="signup" data-plan="Pro">Choose Pro <i data-lucide="arrow-right"></i></button></article>
+          <article class="price-card card reveal"><h3>Team</h3><p>For teams turning shared knowledge into momentum.</p><div class="price"><strong class="price-value" data-monthly="$29" data-yearly="$23">$29</strong> <span>/ user / month</span></div><ul class="features-list"><li><i data-lucide="check"></i>Everything in Pro</li><li><i data-lucide="check"></i>Shared workspaces</li><li><i data-lucide="check"></i>Team knowledge collections</li><li><i data-lucide="check"></i>Usage analytics</li><li><i data-lucide="check"></i>Priority support</li></ul><button class="btn btn-secondary" data-auth="signup" data-plan="Team">Choose Team</button></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-head reveal"><div class="eyebrow"><i data-lucide="circle-help"></i> Questions, answered</div><h2>Frequently asked questions</h2></div>
+        <div class="faq-list reveal">
+          <details open><summary>What is AURA AI?</summary><p>AURA AI is a unified intelligent workspace combining conversational assistance, document intelligence, coding support, creative tools, language assistance, and personal productivity.</p></details>
+          <details><summary>Does AURA work with my own AI model?</summary><p>Yes. Open Settings inside the workspace and add an OpenAI-compatible API base URL, key, and model. For production, route requests through a secure backend proxy rather than exposing provider keys in a browser.</p></details>
+          <details><summary>Are my documents used to train models?</summary><p>In this demo, extracted document text stays in your browser’s local storage. If you connect an external AI provider, relevant prompts or excerpts may be sent to that provider according to its own policies.</p></details>
+          <details><summary>Can AURA distinguish document facts from AI explanations?</summary><p>Yes. Document summaries and retrieved excerpts are labeled “From your document,” while interpretations and additional explanations are labeled “AURA explanation.”</p></details>
+          <details><summary>Does AURA support Kiswahili?</summary><p>Yes. The Language Assistant includes English and Kiswahili, with quick built-in phrase support and full translation available when connected to a capable AI model.</p></details>
+          <details><summary>Is my work saved?</summary><p>Your conversations, tasks, goals, document sessions, settings, and saved creations are persisted locally in this browser. Clearing browser storage will remove them.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:20px">
+      <div class="container">
+        <div class="card reveal" style="padding:50px 25px;text-align:center;background:radial-gradient(circle at 50% 0,rgba(130,103,245,.18),transparent 65%),var(--surface)">
+          <div class="eyebrow"><i data-lucide="sparkles"></i> Your next possibility starts here</div>
+          <h2 style="font-size:clamp(30px,5vw,48px);letter-spacing:-.05em;margin:20px 0 12px">Ready to meet your<br><span class="gradient-text">intelligent other half?</span></h2>
+          <p style="color:var(--muted);max-width:520px;margin:0 auto 25px">One workspace. Six powerful tools. Endless ways to move your world forward.</p>
+          <button class="btn btn-primary" data-auth="signup">Launch AURA AI <i data-lucide="arrow-up-right"></i></button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-about"><a href="#" class="logo"><span class="logo-mark"></span><span>AURA <span>AI</span></span></a><p>One Intelligence. Endless Possibilities. A thoughtful digital workspace for learning, creating, building, and achieving.</p></div>
+          <div class="footer-col"><h4>Product</h4><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#how-it-works">How it works</a><a href="#faq">FAQ</a></div>
+          <div class="footer-col"><h4>Tools</h4><a href="#features">AI Assistant</a><a href="#features">Documents</a><a href="#features">Creative Studio</a><a href="#features">Productivity</a></div>
+          <div class="footer-col"><h4>Get started</h4><a href="#" data-auth="signup">Create account</a><a href="#" data-auth="signin">Sign in</a><a href="#" data-demo-login>Explore demo</a><a href="#faq">Help center</a></div>
+        </div>
+        <div class="footer-bottom"><span>© 2026 AURA AI. All rights reserved.</span><span>Intelligent by design. Human at heart.</span></div>
+      </div>
+    </footer>
+  </div>
+
+  <div id="app">
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <aside class="sidebar" id="sidebar">
+      <a href="#" class="logo"><span class="logo-mark"></span><span>AURA <span>AI</span></span></a>
+      <div class="workspace-switch"><span class="workspace-avatar">A</span><div><b>Personal workspace</b><small id="planLabel">Explorer plan</small></div><i data-lucide="chevrons-up-down"></i></div>
+      <div class="side-label">Workspace</div>
+      <nav class="side-nav">
+        <button class="side-link active" data-view-target="dashboard"><i data-lucide="layout-dashboard"></i> Dashboard</button>
+        <button class="side-link" data-view-target="assistant"><i data-lucide="message-square"></i> AI Assistant <span class="nav-count" id="conversationCount">0</span></button>
+        <button class="side-link" data-view-target="documents"><i data-lucide="file-text"></i> Documents</button>
+        <button class="side-link" data-view-target="coding"><i data-lucide="code-2"></i> Coding Assistant</button>
+        <button class="side-link" data-view-target="creative"><i data-lucide="palette"></i> Creative Studio</button>
+        <button class="side-link" data-view-target="language"><i data-lucide="languages"></i> Language</button>
+        <button class="side-link" data-view-target="productivity"><i data-lucide="check-square"></i> Productivity</button>
+      </nav>
+      <div class="side-label">Recent conversations</div>
+      <div class="side-nav" id="sidebarRecent"></div>
+      <div class="sidebar-bottom">
+        <div class="upgrade-card"><i data-lucide="sparkles"></i><b>Unlock more with Pro</b><p>Unlimited conversations, advanced documents, and priority AI.</p><button class="btn btn-primary" id="upgradeBtn">Explore Pro</button></div>
+        <div class="side-user"><span class="avatar" id="userAvatar">A</span><div class="side-user-info"><b id="sideUserName">AURA User</b><small id="sideUserEmail">user@example.com</small></div><button id="accountBtn" aria-label="Account settings"><i data-lucide="settings"></i></button></div>
+      </div>
+    </aside>
+
+    <main class="app-main">
+      <header class="topbar">
+        <button class="icon-btn mobile-only" id="sidebarOpen" aria-label="Open sidebar"><i data-lucide="menu"></i></button>
+        <div class="topbar-title"><b id="topbarTitle">Dashboard</b><small>AURA intelligent workspace</small></div>
+        <div class="topbar-actions">
+          <button class="search-trigger" id="searchTrigger"><i data-lucide="search"></i><span>Ask or search…</span><kbd>⌘ K</kbd></button>
+          <button class="icon-btn theme-toggle" aria-label="Toggle theme"><i data-lucide="sun"></i></button>
+          <div class="notification-wrap"><button class="icon-btn" id="notificationBtn" aria-label="Notifications"><i data-lucide="bell"></i><span class="notification-dot hidden" id="notificationDot"></span></button><div class="notification-panel" id="notificationPanel"><div class="notification-head"><b>Notifications</b><button class="text-btn" id="markReadBtn">Mark all read</button></div><div class="notification-list" id="notificationList"></div></div></div>
+          <button class="icon-btn" id="topAccountBtn" aria-label="Account"><i data-lucide="circle-user-round"></i></button>
+        </div>
+      </header>
+
+      <div class="app-content">
+        <section class="view active" id="view-dashboard">
+          <div class="welcome-row"><div><p class="date-label" id="currentDate"></p><h1><span id="greeting">Good morning</span>, <span id="dashboardName">there</span> 👋</h1><p>Here’s your intelligent workspace. What will you accomplish today?</p></div><button class="btn btn-primary" data-new-chat><i data-lucide="plus"></i> New conversation</button></div>
+          <form class="dashboard-prompt card" id="dashboardPromptForm"><i data-lucide="sparkles"></i><input id="dashboardPrompt" placeholder="Ask AURA to write, learn, plan, analyze, or create…" autocomplete="off"><button class="btn btn-primary" type="submit">Ask AURA <i data-lucide="arrow-up"></i></button></form>
+          <div class="prompt-suggestions"><button class="prompt-chip" data-quick-prompt="Explain a difficult concept in simple terms">Explain a concept</button><button class="prompt-chip" data-quick-prompt="Help me build a modern personal website">Build a website</button><button class="prompt-chip" data-quick-prompt="Create a focused and realistic plan for my day">Plan my day</button><button class="prompt-chip" data-quick-prompt="Give me five original business ideas">Brainstorm ideas</button></div>
+          <div class="stats-grid">
+            <article class="stat-card card"><span class="stat-icon"><i data-lucide="message-square"></i></span><div class="stat-info"><small>Conversations</small><strong id="statConversations">0</strong><span>Active</span></div></article>
+            <article class="stat-card card"><span class="stat-icon"><i data-lucide="file-text"></i></span><div class="stat-info"><small>Documents analyzed</small><strong id="statDocuments">0</strong><span>Ready</span></div></article>
+            <article class="stat-card card"><span class="stat-icon"><i data-lucide="check-circle-2"></i></span><div class="stat-info"><small>Tasks completed</small><strong id="statTasks">0</strong><span>This week</span></div></article>
+            <article class="stat-card card"><span class="stat-icon"><i data-lucide="clock-3"></i></span><div class="stat-info"><small>Estimated time saved</small><strong id="statTime">0m</strong><span>Growing</span></div></article>
+          </div>
+          <div class="dashboard-grid">
+            <article class="card card-pad span-8"><div class="card-title"><h3>Your AI tools</h3><button class="text-btn" data-view-target="assistant">Open assistant →</button></div><div class="app-tools-grid" id="dashboardTools"></div></article>
+            <article class="card card-pad span-4"><div class="card-title"><h3>Weekly activity</h3><span class="badge">7 days</span></div><div class="usage-chart" id="usageChart"></div><div class="usage-total"><span>Your creative momentum</span><b id="weeklyActions">0 actions</b></div></article>
+            <article class="card card-pad span-4"><div class="card-title"><h3>Recent conversations</h3><button class="text-btn" data-view-target="assistant">View all</button></div><div class="recent-list" id="recentConversations"></div></article>
+            <article class="card card-pad span-4"><div class="card-title"><h3>Recent documents</h3><button class="text-btn" data-view-target="documents">Upload</button></div><div class="recent-list" id="recentDocuments"></div></article>
+            <article class="card card-pad span-4"><div class="card-title"><h3>Today’s focus</h3><button class="text-btn" data-view-target="productivity">Manage</button></div><div id="dashboardTasks"></div></article>
+          </div>
+        </section>
+
+        <section class="view" id="view-assistant">
+          <div class="chat-shell card">
+            <aside class="conversation-pane"><button class="btn btn-primary" data-new-chat><i data-lucide="plus"></i> New conversation</button><div class="conversation-list" id="conversationList"></div></aside>
+            <div class="chat-main">
+              <div class="chat-header"><div class="chat-header-info"><b id="chatTitle">New conversation</b><small id="chatStatus">AURA is ready</small></div><div class="chat-actions"><button class="icon-btn" id="renameChatBtn" title="Rename conversation"><i data-lucide="pencil"></i></button><button class="icon-btn" id="clearChatBtn" title="Clear conversation"><i data-lucide="eraser"></i></button><button class="icon-btn" id="deleteChatBtn" title="Delete conversation"><i data-lucide="trash-2"></i></button></div></div>
+              <div class="messages" id="messages"></div>
+              <div class="composer-wrap"><form class="composer" id="chatForm"><textarea id="chatInput" rows="1" placeholder="Message AURA…" aria-label="Message AURA"></textarea><div class="composer-bottom"><span class="composer-hint">Enter to send · Shift + Enter for a new line</span><button class="send-btn" id="sendBtn" type="submit" aria-label="Send message"><i data-lucide="arrow-up"></i></button></div></form></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" id="view-documents">
+          <div class="workspace-head"><div class="workspace-title"><span class="workspace-head-icon"><i data-lucide="file-search"></i></span><div><h1>Document Intelligence</h1><p>Turn complex documents into clear, useful knowledge.</p></div></div><span class="badge ai"><i data-lucide="shield-check"></i> Local text extraction</span></div>
+          <div class="documents-layout"><aside class="document-sidebar card"><div class="upload-zone" id="uploadZone"><input type="file" id="fileInput" accept=".pdf,.docx,.txt" hidden><i data-lucide="upload-cloud"></i><b>Upload a document</b><p>PDF, DOCX, or TXT · Max 10 MB</p></div><div id="uploadStatus" class="form-note" style="margin-top:8px;text-align:center"></div><div class="document-list" id="documentList"></div></aside><div class="document-main card" id="documentMain"></div></div>
+        </section>
+
+        <section class="view" id="view-coding">
+          <div class="workspace-head"><div class="workspace-title"><span class="workspace-head-icon" style="color:#72afff;background:rgba(77,141,255,.1)"><i data-lucide="code-2"></i></span><div><h1>AI Coding Assistant</h1><p>Understand, debug, improve, and generate code with confidence.</p></div></div><button class="btn btn-secondary btn-sm" id="sampleCodeBtn"><i data-lucide="file-code-2"></i> Load example</button></div>
+          <div class="coding-layout"><div class="card card-pad"><div class="form-row"><div class="field"><label for="codeLanguage">Language</label><select class="select" id="codeLanguage"><option>JavaScript</option><option>Python</option><option>HTML</option><option>CSS</option><option>Java</option><option>TypeScript</option><option>C++</option><option>PHP</option></select></div><div class="field"><label for="codeMode">Task</label><select class="select" id="codeMode"><option value="generate">Generate code</option><option value="explain">Explain code</option><option value="debug">Find errors</option><option value="improve">Suggest improvements</option><option value="teach">Teach a concept</option></select></div></div><div class="field"><label for="codePrompt">What are you working on?</label><textarea class="textarea" id="codePrompt" style="min-height:80px" placeholder="Describe a feature, bug, or concept…"></textarea></div><div class="field"><label for="codeEditor">Code <span class="muted">(optional for generation)</span></label><textarea class="textarea code-font code-editor" id="codeEditor" spellcheck="false" placeholder="Paste your code here…"></textarea></div><button class="btn btn-primary" id="runCodeBtn"><i data-lucide="wand-sparkles"></i> Run assistant</button></div><div class="card card-pad output-panel"><div class="card-title"><h3>Assistant output</h3><button class="text-btn hidden" id="copyCodeOutput">Copy</button></div><div id="codingOutput"><div class="output-placeholder"><div><i data-lucide="terminal-square"></i><p>Your explanation or generated code will appear here.</p></div></div></div></div></div>
+        </section>
+
+        <section class="view" id="view-creative">
+          <div class="workspace-head"><div class="workspace-title"><span class="workspace-head-icon" style="color:#f38598;background:rgba(240,113,133,.1)"><i data-lucide="palette"></i></span><div><h1>AI Creative Studio</h1><p>Turn a spark of imagination into something worth sharing.</p></div></div></div>
+          <div class="creative-layout"><div class="card card-pad"><div class="field"><label for="creationType">What would you like to create?</label><select class="select" id="creationType"><option value="image">Original image concept</option><option value="caption">Social media captions</option><option value="marketing">Marketing description</option><option value="names">Business names</option><option value="poster">Poster concept</option><option value="writing">Creative writing ideas</option></select></div><div class="field"><label for="creativePrompt">Describe your idea</label><textarea class="textarea" id="creativePrompt" placeholder="A calm futuristic workspace floating above the clouds…"></textarea></div><div class="field"><label for="creativeTone">Style or tone</label><select class="select" id="creativeTone"><option>Modern and imaginative</option><option>Professional</option><option>Playful</option><option>Luxury and elegant</option><option>Bold and energetic</option><option>Minimal and calm</option></select></div><button class="btn btn-primary" id="generateCreationBtn" style="width:100%"><i data-lucide="wand-sparkles"></i> Generate creation</button><p class="form-note" style="margin-top:12px">Built-in visuals are original generative SVG artwork. Connect an image-capable API in Settings for model-generated images.</p></div><div><div class="card card-pad"><div class="card-title"><h3>Your canvas</h3><span class="badge ai">AURA Creative</span></div><div class="creation-result" id="creativeResult"><div class="empty"><i data-lucide="image"></i><p>Your next creation starts with an idea.</p></div></div><div class="creation-actions"><button class="btn btn-secondary btn-sm hidden" id="regenerateCreation"><i data-lucide="refresh-cw"></i> Regenerate</button><button class="btn btn-primary btn-sm hidden" id="saveCreation"><i data-lucide="bookmark"></i> Save creation</button></div></div><div class="card-title" style="margin:22px 0 12px"><h3>Saved creations</h3><span class="badge" id="creationCount">0 saved</span></div><div class="gallery" id="creationGallery"></div></div></div>
+        </section>
+
+        <section class="view" id="view-language">
+          <div class="workspace-head"><div class="workspace-title"><span class="workspace-head-icon" style="color:#64cee9;background:rgba(85,200,239,.1)"><i data-lucide="languages"></i></span><div><h1>AI Language Assistant</h1><p>Translate, refine, understand, and find the right tone.</p></div></div></div>
+          <div class="language-layout"><div class="language-panel card"><div class="field" style="margin-bottom:10px"><label for="languageMode">Assistance</label><select class="select" id="languageMode"><option value="translate">Translate text</option><option value="grammar">Correct grammar</option><option value="professional">Make professional</option><option value="friendly">Make friendly</option><option value="simple">Simplify text</option><option value="define">Explain a word</option></select></div><div class="language-toolbar"><select class="select" id="sourceLanguage" aria-label="Source language"><option>English</option><option>Kiswahili</option><option>French</option><option>Spanish</option><option>Arabic</option><option>German</option></select><button class="icon-btn swap-btn" id="swapLanguages" aria-label="Swap languages"><i data-lucide="arrow-left-right"></i></button><select class="select" id="targetLanguage" aria-label="Target language"><option>Kiswahili</option><option>English</option><option>French</option><option>Spanish</option><option>Arabic</option><option>German</option></select></div><textarea class="textarea" id="languageInput" style="min-height:205px" placeholder="Enter text or a word to explore…"></textarea><button class="btn btn-primary" id="runLanguageBtn" style="margin-top:14px"><i data-lucide="sparkles"></i> Transform text</button></div><div class="language-panel card"><div class="card-title"><h3>Result</h3><button class="text-btn" id="copyLanguageBtn">Copy</button></div><div class="language-output language-placeholder" id="languageOutput">Your refined text or translation will appear here.</div><p class="form-note" style="margin-top:13px">Quick local grammar tools and common English–Kiswahili phrases are included. Connect a capable AI model for full multilingual fluency.</p></div></div>
+        </section>
+
+        <section class="view" id="view-productivity">
+          <div class="workspace-head"><div class="workspace-title"><span class="workspace-head-icon" style="color:#58d3a5;background:rgba(70,207,154,.1)"><i data-lucide="check-square"></i></span><div><h1>AI Productivity Manager</h1><p>Turn intentions into a calm, focused, achievable day.</p></div></div><button class="btn btn-primary" id="planDayBtn"><i data-lucide="calendar-days"></i> Plan my day</button></div>
+          <div class="productivity-grid"><div><div class="card card-pad" style="margin-bottom:17px"><div class="card-title"><h3>My tasks</h3><span class="badge" id="taskCount">0 open</span></div><form class="task-form" id="taskForm"><input class="input" id="taskTitle" required placeholder="What needs to be done?"><input class="input" id="taskDate" type="date" aria-label="Due date"><select class="select" id="taskPriority" aria-label="Priority"><option value="low">Low priority</option><option value="medium" selected>Medium</option><option value="high">High priority</option></select><button class="btn btn-primary" type="submit"><i data-lucide="plus"></i> Add</button></form><div class="task-list" id="taskList"></div></div><div class="card card-pad"><div class="card-title"><h3>Personal goals</h3><button class="text-btn" id="addGoalBtn">+ Add goal</button></div><div id="goalList"></div></div></div><div><div class="card card-pad" style="margin-bottom:17px"><div class="card-title"><h3>Today’s schedule</h3><button class="text-btn" id="refreshSchedule">Refresh</button></div><div class="schedule" id="schedule"></div></div><div class="card card-pad"><div class="card-title"><h3>Weekly productivity</h3><span class="badge ai">Summary</span></div><p class="muted" id="weeklyNarrative" style="font-size:11px"></p><div class="weekly-summary"><div class="weekly-stat"><strong id="weekDone">0</strong><small>Completed</small></div><div class="weekly-stat"><strong id="weekOpen">0</strong><small>In progress</small></div><div class="weekly-stat"><strong id="weekRate">0%</strong><small>Completion</small></div></div></div></div></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal" id="authModal" aria-hidden="true"><div class="modal-card"><button class="icon-btn modal-close" data-close-modal aria-label="Close"><i data-lucide="x"></i></button><div class="logo auth-logo"><span class="logo-mark"></span><span>AURA <span>AI</span></span></div><h2 id="authTitle">Create your workspace</h2><p id="authSubtitle">One account. Every possibility. Get started in seconds.</p><form id="authForm"><div class="field" id="nameField"><label for="authName">Your name</label><input class="input" id="authName" autocomplete="name" placeholder="Alex Morgan"></div><div class="field"><label for="authEmail">Email address</label><input class="input" id="authEmail" type="email" required autocomplete="email" placeholder="you@example.com"></div><div class="field"><label for="authPassword">Password</label><input class="input" id="authPassword" type="password" required minlength="4" autocomplete="current-password" placeholder="At least 4 characters"></div><button class="btn btn-primary" style="width:100%" type="submit" id="authSubmit">Create my workspace <i data-lucide="arrow-right"></i></button></form><div class="demo-divider">OR</div><button class="btn btn-secondary" style="width:100%" data-demo-login>Explore the demo workspace</button><p class="auth-switch" id="authSwitch">Already have an account? <button data-switch-auth="signin">Sign in</button></p><p class="form-note" style="text-align:center;margin-top:14px">Demo authentication only — your details stay in this browser.</p></div></div>
+
+  <div class="modal" id="settingsModal" aria-hidden="true"><div class="modal-card wide"><button class="icon-btn modal-close" data-close-modal aria-label="Close"><i data-lucide="x"></i></button><h2>Account & intelligence</h2><p>Manage your profile and connect a capable AI provider.</p><form id="settingsForm"><div class="settings-section" style="border-top:0;padding-top:0"><h3>Profile</h3><p>This information personalizes your workspace.</p><div class="form-row"><div class="field"><label for="settingsName">Name</label><input class="input" id="settingsName"></div><div class="field"><label for="settingsEmail">Email</label><input class="input" id="settingsEmail" type="email"></div></div></div><div class="settings-section"><h3>AI connection</h3><p>Optional: use any OpenAI-compatible chat completions endpoint. Leave blank to use AURA’s built-in demo intelligence.</p><div class="field"><label for="apiEndpoint">API base URL</label><input class="input" id="apiEndpoint" placeholder="https://api.openai.com/v1"></div><div class="form-row"><div class="field"><label for="apiKey">API key</label><input class="input" id="apiKey" type="password" placeholder="sk-…"></div><div class="field"><label for="apiModel">Chat model</label><input class="input" id="apiModel" placeholder="gpt-4o-mini"></div></div><p class="form-note">For demonstration only. Browser-based keys can be exposed and some providers block direct browser requests. Production deployments should use a secure server-side proxy.</p></div><button class="btn btn-primary" type="submit"><i data-lucide="save"></i> Save settings</button> <button class="btn btn-danger" type="button" id="signOutBtn">Sign out</button></form></div></div>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script>
+    const $ = (s, r=document) => r.querySelector(s);
+    const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+    const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,8);
+    const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const delay = ms => new Promise(resolve => setTimeout(resolve,ms));
+    const icon = name => `<i data-lucide="${name}"></i>`;
+    const refreshIcons = () => { try { window.lucide?.createIcons(); } catch (_) {} };
+    const formatTime = value => new Date(value).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+    const formatDate = value => new Date(value).toLocaleDateString([], {month:'short',day:'numeric'});
+    const todayKey = () => new Date().toISOString().slice(0,10);
+    const truncate = (text,n=60) => text.length > n ? text.slice(0,n-1)+'…' : text;
+
+    const toolMeta = {
+      assistant: {name:'AI Smart Assistant',short:'Smart Assistant',icon:'message-square',color:'',description:'Answers, explanations, ideas, and thoughtful help for everyday challenges.',view:'assistant'},
+      documents: {name:'Document Intelligence',short:'Documents',icon:'file-search',color:'blue',description:'Upload, summarize, question, and extract key knowledge from your documents.',view:'documents'},
+      coding: {name:'AI Coding Assistant',short:'Coding',icon:'code-2',color:'cyan',description:'Generate, explain, debug, and improve code in your favorite languages.',view:'coding'},
+      creative: {name:'AI Creative Studio',short:'Creative Studio',icon:'palette',color:'rose',description:'Create visuals, campaigns, captions, names, and original creative concepts.',view:'creative'},
+      language: {name:'AI Language Assistant',short:'Language',icon:'languages',color:'green',description:'Translate, correct, refine, and understand language across borders and tones.',view:'language'},
+      productivity: {name:'AI Productivity Manager',short:'Productivity',icon:'check-square',color:'amber',description:'Organize tasks, design your day, build momentum, and achieve personal goals.',view:'productivity'}
+    };
+
+    const defaults = {
+      user:null, theme:'dark', plan:'Explorer', conversations:[], documents:[], creations:[], tasks:[], goals:[], favorites:['assistant','creative'],
+      notifications:[{id:'welcome',title:'Welcome to AURA',text:'Your intelligent workspace is ready to explore.',time:Date.now(),read:false,icon:'sparkles'}],
+      settings:{endpoint:'',apiKey:'',model:'gpt-4o-mini'}
+    };
+    let state;
+    try {
+      const saved = JSON.parse(localStorage.getItem('aura_ai_state') || '{}');
+      state = {...defaults,...saved,settings:{...defaults.settings,...(saved.settings||{})}};
+    } catch (_) { state = JSON.parse(JSON.stringify(defaults)); }
+    const runtime = {view:'dashboard',conversationId:null,documentId:null,streaming:false,typing:false,lastCreation:null,authMode:'signup',pendingPrompt:null,pendingPlan:null};
+    const save = () => { try { localStorage.setItem('aura_ai_state',JSON.stringify(state)); } catch (_) {} };
+    if (window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    if (window.marked) marked.setOptions({breaks:true,gfm:true});
+
+    function toast(message,type='success') {
+      const el = document.createElement('div');
+      el.className = `toast ${type}`;
+      el.innerHTML = `${icon(type==='error'?'circle-alert':'circle-check')}<span>${esc(message)}</span>`;
+      $('#toastContainer').appendChild(el); refreshIcons();
+      setTimeout(() => { el.style.opacity='0'; el.style.transform='translateY(8px)'; setTimeout(()=>el.remove(),250); },3200);
+    }
+    function applyTheme() {
+      document.documentElement.dataset.theme = state.theme;
+      $$('.theme-toggle').forEach(btn => btn.innerHTML = icon(state.theme==='dark'?'sun':'moon'));
+      refreshIcons();
+    }
+    function renderMarkdown(text) {
+      if (!window.marked) return esc(text).replace(/\n/g,'<br>');
+      const html = marked.parse(text || '');
+      return window.DOMPurify ? DOMPurify.sanitize(html) : html;
+    }
+    function highlightCode() {
+      if (!window.hljs) return;
+      $$('.message-content pre code, #codingOutput pre code').forEach(block => {
+        if (!block.dataset.highlighted) { try { hljs.highlightElement(block); } catch (_) {} }
+      });
+    }
+    function openModal(id) { $('#'+id).classList.add('open'); $('#'+id).setAttribute('aria-hidden','false'); document.body.classList.add('modal-open'); refreshIcons(); }
+    function closeModal(modal) { modal.classList.remove('open'); modal.setAttribute('aria-hidden','true'); if (!$('.modal.open')) document.body.classList.remove('modal-open'); }
+    function renderToolCards() {
+      $('#landingTools').innerHTML = Object.entries(toolMeta).map(([id,t]) => `<article class="tool-card card reveal" data-open-tool="${id}"><span class="tool-icon ${t.color}">${icon(t.icon)}</span><h3>${t.name}</h3><p>${t.description}</p><span class="tool-link">Explore tool ${icon('arrow-right')}</span></article>`).join('');
+      $('#dashboardTools').innerHTML = Object.entries(toolMeta).map(([id,t]) => `<button class="app-tool" data-open-tool="${id}"><span class="fav-btn ${state.favorites.includes(id)?'active':''}" data-favorite="${id}" title="Favorite tool">${icon('star')}</span><span class="tool-icon ${t.color}">${icon(t.icon)}</span><b>${t.short}</b><small>${t.description.split('.')[0]}</small></button>`).join('');
+      refreshIcons(); observeReveals();
+    }
+
+    function openAuth(mode='signup',plan=null) {
+      runtime.authMode = mode; runtime.pendingPlan = plan;
+      const signup = mode==='signup';
+      $('#authTitle').textContent = signup ? 'Create your workspace' : 'Welcome back';
+      $('#authSubtitle').textContent = signup ? (plan ? `${plan} selected. One account. Every possibility.` : 'One account. Every possibility. Get started in seconds.') : 'Sign in to continue where your ideas left off.';
+      $('#nameField').classList.toggle('hidden',!signup);
+      $('#authName').required = signup;
+      $('#authSubmit').innerHTML = signup ? 'Create my workspace '+icon('arrow-right') : 'Sign in '+icon('arrow-right');
+      $('#authSwitch').innerHTML = signup ? 'Already have an account? <button data-switch-auth="signin">Sign in</button>' : 'New to AURA? <button data-switch-auth="signup">Create an account</button>';
+      openModal('authModal');
+    }
+    function seedWorkspace() {
+      if (!state.tasks.length) {
+        const today = todayKey();
+        state.tasks = [
+          {id:uid(),title:'Review my top priority for today',date:today,priority:'high',done:false,createdAt:Date.now()},
+          {id:uid(),title:'Explore AURA Document Intelligence',date:today,priority:'medium',done:false,createdAt:Date.now()},
+          {id:uid(),title:'Take a 20-minute focused break',date:today,priority:'low',done:true,createdAt:Date.now()}
+        ];
+      }
+      if (!state.goals.length) state.goals = [{id:uid(),title:'Build a consistent learning habit',progress:35},{id:uid(),title:'Complete my most important weekly project',progress:60}];
+    }
+    function demoLogin() { state.user = {name:'Alex Morgan',email:'alex@example.com'}; state.plan=state.plan||'Explorer'; seedWorkspace(); save(); enterApp(); toast('Welcome to your AURA workspace'); }
+    function enterApp() {
+      if (!state.user) return openAuth('signup');
+      $('#landing').style.display='none'; $('#app').style.display='block';
+      closeModal($('#authModal')); renderAll(); switchView(runtime.view||'dashboard');
+      if (runtime.pendingPrompt) { const p=runtime.pendingPrompt; runtime.pendingPrompt=null; startConversation(p); }
+    }
+    function signOut() { state.user=null; save(); location.reload(); }
+    function switchView(view) {
+      if (!toolMeta[view] && !['dashboard'].includes(view)) return;
+      runtime.view=view;
+      $$('.view').forEach(v=>v.classList.toggle('active',v.id===`view-${view}`));
+      $$('.side-link[data-view-target]').forEach(b=>b.classList.toggle('active',b.dataset.viewTarget===view));
+      const titles={dashboard:'Dashboard',assistant:'AI Smart Assistant',documents:'Document Intelligence',coding:'AI Coding Assistant',creative:'AI Creative Studio',language:'AI Language Assistant',productivity:'AI Productivity Manager'};
+      $('#topbarTitle').textContent=titles[view];
+      $('#sidebar').classList.remove('open'); $('#sidebarOverlay').classList.remove('open');
+      window.scrollTo({top:0,behavior:'smooth'});
+      if(view==='assistant') { renderChat(); setTimeout(()=>$('#chatInput').focus(),100); }
+      if(view==='documents') renderDocuments();
+      if(view==='creative') renderCreations();
+      if(view==='productivity') renderProductivity();
+    }
+    function renderUser() {
+      const user=state.user||{name:'AURA User',email:''}; const first=user.name.split(' ')[0];
+      $('#dashboardName').textContent=first; $('#sideUserName').textContent=user.name; $('#sideUserEmail').textContent=user.email;
+      $('#userAvatar').textContent=user.name.split(/\s+/).map(x=>x[0]).slice(0,2).join('').toUpperCase();
+      $('.workspace-avatar').textContent=first[0]?.toUpperCase()||'A'; $('#planLabel').textContent=`${state.plan||'Explorer'} plan`;
+      const hour=new Date().getHours(); $('#greeting').textContent=hour<12?'Good morning':hour<18?'Good afternoon':'Good evening';
+      $('#currentDate').textContent=new Date().toLocaleDateString([], {weekday:'long',month:'long',day:'numeric'});
+    }
+    function renderDashboard() {
+      const done=state.tasks.filter(t=>t.done).length;
+      $('#statConversations').textContent=state.conversations.length; $('#statDocuments').textContent=state.documents.length; $('#statTasks').textContent=done;
+      const minutes=state.conversations.length*8+state.documents.length*15+done*5;
+      $('#statTime').textContent=minutes>=60?`${(minutes/60).toFixed(1)}h`:`${minutes}m`;
+      $('#conversationCount').textContent=state.conversations.length;
+      const recent=[...state.conversations].sort((a,b)=>b.updatedAt-a.updatedAt).slice(0,3);
+      $('#recentConversations').innerHTML=recent.length?recent.map(c=>`<button class="recent-item" data-conversation="${c.id}"><span class="recent-item-icon">${icon('message-square')}</span><span class="recent-item-info"><b>${esc(c.title)}</b><small>${c.messages.length} messages · ${formatDate(c.updatedAt)}</small></span>${icon('chevron-right')}</button>`).join(''):`<div class="empty">${icon('message-circle')}<p>Your next great conversation starts here.</p></div>`;
+      $('#recentDocuments').innerHTML=state.documents.length?state.documents.slice(0,3).map(d=>`<button class="recent-item" data-document="${d.id}"><span class="recent-item-icon">${icon('file-text')}</span><span class="recent-item-info"><b>${esc(d.name)}</b><small>${d.keyPoints?.length||0} key points · ${formatDate(d.createdAt)}</small></span>${icon('chevron-right')}</button>`).join(''):`<div class="empty">${icon('file-up')}<p>Upload a PDF, DOCX, or TXT file.</p></div>`;
+      const todayTasks=state.tasks.filter(t=>t.date===todayKey()).slice(0,4);
+      $('#dashboardTasks').innerHTML=todayTasks.length?todayTasks.map(t=>`<label class="mini-task ${t.done?'done':''}"><input type="checkbox" data-task-check="${t.id}" ${t.done?'checked':''}><span>${esc(t.title)}</span><i class="priority ${t.priority}"></i></label>`).join(''):`<div class="empty">${icon('check-circle-2')}<p>No tasks due today. Enjoy the clarity.</p></div>`;
+      const values=[28,45,35,68,52,78,Math.min(100,35+state.conversations.length*8+done*5)];
+      $('#usageChart').innerHTML=values.map((v,i)=>`<div class="usage-bar-wrap"><div class="usage-bar" style="height:${v}%"></div><small>${['M','T','W','T','F','S','S'][i]}</small></div>`).join('');
+      $('#weeklyActions').textContent=`${state.conversations.length+state.documents.length+state.creations.length+done} actions`;
+      const recentSide=[...state.conversations].sort((a,b)=>b.updatedAt-a.updatedAt).slice(0,3);
+      $('#sidebarRecent').innerHTML=recentSide.length?recentSide.map(c=>`<button class="side-link" data-conversation="${c.id}">${icon('message-circle')}<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(c.title)}</span></button>`).join(''):`<div style="padding:5px 12px;color:var(--subtle);font-size:10px">No conversations yet</div>`;
+      const unread=state.notifications.filter(n=>!n.read).length; $('#notificationDot').classList.toggle('hidden',!unread);
+      renderNotifications(); refreshIcons();
+    }
+
+    function createConversation(title='New conversation') {
+      const c={id:uid(),title,createdAt:Date.now(),updatedAt:Date.now(),messages:[]}; state.conversations.push(c); runtime.conversationId=c.id; save(); return c; }
+    function currentConversation() { return state.conversations.find(c=>c.id===runtime.conversationId); }
+    function startConversation(prompt) {
+      const c=createConversation(truncate(prompt,36)); switchView('assistant'); renderAll(); if(prompt) sendMessage(prompt); else $('#chatInput').focus();
+    }
+    function renderChat() {
+      const c=currentConversation(); $('#chatTitle').textContent=c?.title||'New conversation'; $('#chatStatus').textContent=runtime.streaming?'AURA is responding…':'AURA is ready';
+      $('#conversationList').innerHTML=[...state.conversations].sort((a,b)=>b.updatedAt-a.updatedAt).map(x=>`<div class="conversation-item ${x.id===runtime.conversationId?'active':''}" data-conversation="${x.id}">${icon('message-circle')}<span>${esc(x.title)}</span><button data-delete-conversation="${x.id}" title="Delete">${icon('trash-2')}</button></div>`).join('')||'<div class="empty" style="padding:20px 5px"><p>No conversations yet.</p></div>';
+      const messages=$('#messages');
+      if(!c||!c.messages.length) {
+        messages.innerHTML=`<div class="chat-welcome"><div class="chat-welcome-logo">${icon('sparkles')}</div><h2>How can I help you today?</h2><p>Ask a question, explore an idea, or choose a place to begin.</p><div class="chat-suggestions"><button class="chat-suggestion" data-chat-prompt="Explain this concept in simple terms: artificial intelligence">${icon('lightbulb')}Explain a difficult concept</button><button class="chat-suggestion" data-chat-prompt="Help me build a modern personal website">${icon('code-2')}Help me build a website</button><button class="chat-suggestion" data-chat-prompt="Help me create a focused plan for my week">${icon('calendar-days')}Plan a productive week</button><button class="chat-suggestion" data-chat-prompt="Generate five original ideas for a small online business">${icon('rocket')}Brainstorm business ideas</button></div></div>`;
+      } else {
+        messages.innerHTML=c.messages.map((m,i)=>`<div class="message ${m.role}"><div class="message-avatar">${m.role==='assistant'?'A':esc((state.user?.name||'U')[0])}</div><div class="message-body"><div class="message-meta"><b>${m.role==='assistant'?'AURA':'You'}</b><time>${formatTime(m.time)}</time></div><div class="message-content">${m.role==='assistant'?renderMarkdown(m.content):esc(m.content).replace(/\n/g,'<br>')}</div>${m.role==='assistant'&&m.content?`<div class="message-actions"><button data-copy-message="${i}">${icon('copy')} Copy</button><button data-regenerate="${i}">${icon('refresh-cw')} Regenerate</button></div>`:''}</div></div>`).join('')+(runtime.typing?`<div class="message assistant"><div class="message-avatar">A</div><div class="message-body"><div class="message-meta"><b>AURA</b></div><div class="typing"><i></i><i></i><i></i></div></div></div>`:'');
+      }
+      refreshIcons(); highlightCode(); requestAnimationFrame(()=>{messages.scrollTop=messages.scrollHeight;});
+    }
+    function localAI(prompt) {
+      const p=prompt.toLowerCase().trim();
+      if(/^(hi|hello|hey|good morning|good afternoon)\b/.test(p)) return `Hello! I’m **AURA**, your intelligent digital life assistant.\n\nI can help you learn something new, analyze a document, write or debug code, create content, refine language, or plan your day. What would you like to accomplish?`;
+      if(p.includes('who are you')||p.includes('what can you do')) return `I’m **AURA AI** — one workspace for thinking, creating, and getting things done.\n\n- **Learn:** explain concepts and answer questions\n- **Work:** summarize documents and extract key points\n- **Build:** generate, explain, and debug code\n- **Create:** develop names, campaigns, captions, and visual concepts\n- **Improve:** translate and refine your writing\n- **Achieve:** organize tasks, goals, and schedules\n\nWhat shall we work on first?`;
+      if(p.includes('build')&&p.includes('website')) return `Absolutely — here’s a clean, responsive starter website you can customize:\n\n\`\`\`html\n<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="UTF-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1">\n  <title>My Brilliant Idea</title>\n  <style>\n    body { margin:0; font-family:system-ui; background:#0b1020; color:white; }\n    main { min-height:100vh; display:grid; place-items:center; text-align:center; padding:24px; }\n    .card { max-width:680px; padding:48px; border:1px solid #ffffff20; border-radius:24px; }\n    a { display:inline-block; margin-top:16px; padding:12px 20px; border-radius:10px; background:#8267f5; color:white; text-decoration:none; }\n  </style>\n</head>\n<body>\n  <main><section class="card">\n    <h1>Turn your idea into reality.</h1>\n    <p>A simple, focused starting point for something remarkable.</p>\n    <a href="#start">Get started</a>\n  </section></main>\n</body>\n</html>\n\`\`\`\n\nSave this as \`index.html\` and open it in your browser. Tell me your website’s purpose, preferred colors, and sections, and I can tailor the next version.`;
+      if(p.includes('business ideas')) return `Here are five practical online business ideas:\n\n1. **Niche digital templates** — Sell planners, resume kits, or social-media templates for a specific profession.\n2. **Local service concierge** — Match busy households with vetted cleaners, tutors, or repair specialists.\n3. **Micro-learning community** — Teach one valuable skill through short lessons and accountability groups.\n4. **AI-assisted content service** — Help small businesses turn one monthly interview into useful articles and posts.\n5. **Curated subscription box** — Serve a focused interest such as beginner gardening, stationery, or healthy snacks.\n\nThe strongest choice sits at the intersection of **a real problem, people you understand, and a skill you can deliver consistently**. Which audience would you most enjoy serving?`;
+      if((p.includes('plan')||p.includes('schedule'))&&(p.includes('day')||p.includes('week'))) return `Here’s a focused, realistic structure:\n\n### Morning\n- **08:30 — Reset:** review priorities and clear quick messages\n- **09:00 — Deep work:** tackle your most important task for 60–90 minutes\n- **10:30 — Break:** step away from screens and recharge\n\n### Afternoon\n- **11:00 — Collaborative work:** meetings, replies, and shared tasks\n- **13:30 — Second focus block:** complete one meaningful milestone\n- **15:30 — Admin sweep:** organize loose ends and update your task list\n\n### Close the day\n- Choose tomorrow’s top priority\n- Record one win and one lesson\n- Stop at a clear boundary so you can recover properly\n\nKeep no more than **three essential outcomes** per day. What time do you usually start, and what is your biggest commitment?`;
+      if(p.includes('explain')||p.startsWith('what is')||p.startsWith('what are')) {
+        let topic=prompt.replace(/explain( this concept)?( in simple terms)?[:?]?/i,'').replace(/what (is|are)/i,'').replace(/[?]/g,'').trim()||'this concept';
+        const known={
+          'artificial intelligence':'Artificial intelligence is the ability of computer systems to perform tasks that normally require human intelligence — such as understanding language, recognizing patterns, making predictions, and solving problems.',
+          'machine learning':'Machine learning is a branch of AI where systems learn patterns from examples instead of relying only on explicitly programmed rules. A spam filter, for example, improves by learning from emails labeled “spam” and “not spam.”',
+          'photosynthesis':'Photosynthesis is how green plants use light energy to convert water and carbon dioxide into glucose and oxygen. It is essentially the process that turns sunlight into stored chemical energy.'
+        };
+        const key=Object.keys(known).find(k=>p.includes(k));
+        const explanation=key?known[key]:`${topic} is best understood by separating its **purpose**, **mechanism**, and **impact**.`;
+        return `Let’s break down **${esc(topic)}** simply.\n\n${explanation}\n\n### A useful mental model\n1. **What problem does it address?** Identify the need or question.\n2. **How does it work?** Look for inputs, a process, and an outcome.\n3. **Why does it matter?** Connect it to a real example in everyday life.\n4. **Where does the analogy break?** That reveals the deeper details.\n\nIf you share the exact paragraph, problem, or concept you’re studying, I can give you a precise explanation with examples and a quick knowledge check.`;
+      }
+      if(p.includes('write')&&(p.includes('email')||p.includes('caption')||p.includes('description'))) return `Here’s a polished starting point:\n\n> **Make room for what matters.**\n>\n> In a world full of noise, the best ideas deserve clarity, care, and the space to grow. Discover a simpler way to move from intention to meaningful progress — one thoughtful step at a time.\n\n**Alternative, shorter version:** Less noise. More meaning. Start something that matters today.\n\nTell me the audience, channel, and desired action, and I’ll adapt the message precisely.`;
+      return `Here’s a clear way to approach **“${esc(truncate(prompt,100))}”**:\n\n1. **Define the outcome.** Decide what a successful result would look like.\n2. **Reduce the problem.** Separate the essential question from background details and constraints.\n3. **Start with a small draft.** A concrete first version is easier to improve than a perfect idea.\n4. **Test and refine.** Check the result against your goal, then iterate on the weakest part.\n\nI can help you take the first practical step right now. What context, constraints, or examples should I consider?`;
+    }
+    function apiBase() { return (state.settings.endpoint||'').trim().replace(/\/chat\/completions\/?$/,'').replace(/\/$/,''); }
+    function chatURL() { const base=apiBase(); return base.endsWith('/chat/completions')?base:base+'/chat/completions'; }
+    async function streamRemote(messages,onToken) {
+      const response=await fetch(chatURL(),{method:'POST',headers:{'Content-Type':'application/json','Authorization':`Bearer ${state.settings.apiKey}`},body:JSON.stringify({model:state.settings.model||'gpt-4o-mini',messages,stream:true,temperature:.7})});
+      if(!response.ok) throw new Error(`AI provider returned ${response.status}`);
+      if(!response.body) { const data=await response.json(); const text=data.choices?.[0]?.message?.content||''; onToken(text); return text; }
+      const reader=response.body.getReader(),decoder=new TextDecoder(); let buffer='',full='';
+      while(true) {
+        const {done,value}=await reader.read(); if(done) break;
+        buffer+=decoder.decode(value,{stream:true}); const lines=buffer.split('\n'); buffer=lines.pop();
+        for(const line of lines) {
+          if(!line.startsWith('data:')) continue; const payload=line.slice(5).trim(); if(!payload||payload==='[DONE]') continue;
+          try { const json=JSON.parse(payload); const token=json.choices?.[0]?.delta?.content||''; if(token){full+=token;onToken(token);} } catch(_) {}
+        }
+      }
+      return full;
+    }
+    async function generateAssistantReply(c) {
+      const prompt=[...c.messages].reverse().find(m=>m.role==='user')?.content||'';
+      if(apiBase()&&state.settings.apiKey) {
+        const remoteMessages=[{role:'system',content:'You are AURA AI, a precise, warm, intelligent digital life assistant. Format useful answers in Markdown. Be clear and honest.'},...c.messages.slice(-16).map(m=>({role:m.role,content:m.content}))];
+        try {
+          runtime.typing=false; const msg={role:'assistant',content:'',time:Date.now()}; c.messages.push(msg); renderChat(); let chunks=0;
+          const full=await streamRemote(remoteMessages,token=>{msg.content+=token;if(++chunks%3===0){renderChat();save();}});
+          if(!full.trim()) throw new Error('Empty response'); c.updatedAt=Date.now(); save(); renderAll(); return;
+        } catch(error) {
+          const last=c.messages[c.messages.length-1]; if(last?.role==='assistant'&&!last.content) c.messages.pop();
+          toast('AI endpoint unavailable — using built-in intelligence','error');
+        }
+      }
+      runtime.typing=true; renderChat(); await delay(450+Math.random()*350); runtime.typing=false;
+      const msg={role:'assistant',content:'',time:Date.now()}; c.messages.push(msg);
+      const full=localAI(prompt),parts=full.match(/\S+\s*/g)||[full];
+      for(let i=0;i<parts.length;i++) { msg.content+=parts[i]; if(i%3===0||i===parts.length-1) renderChat(); await delay(12+Math.random()*16); }
+      c.updatedAt=Date.now(); save(); renderAll();
+    }
+    async function sendMessage(text) {
+      text=(text||'').trim(); if(!text||runtime.streaming) return;
+      let c=currentConversation(); if(!c) c=createConversation(truncate(text,38));
+      if(!c.messages.length) c.title=truncate(text,38);
+      c.messages.push({role:'user',content:text,time:Date.now()}); c.updatedAt=Date.now(); runtime.conversationId=c.id; runtime.streaming=true;
+      $('#chatInput').value=''; $('#chatInput').style.height='auto'; $('#sendBtn').disabled=true; save(); renderAll();
+      try { await generateAssistantReply(c); } finally { runtime.streaming=false;runtime.typing=false;$('#sendBtn').disabled=false;save();renderAll(); }
+    }
+
+    function extractSentences(text) { return (text.replace(/\s+/g,' ').match(/[^.!?]+[.!?]+(?:["'])?|[^.!?]+$/g)||[]).map(s=>s.trim()).filter(s=>s.length>25); }
+    function analyzeText(text) {
+      const sentences=extractSentences(text); if(!sentences.length) return {summary:'No readable text could be extracted from this document.',keyPoints:[]};
+      const stop=new Set('the a an and or but if then than that this these those with for from into about your you our their his her its is are was were be been being to of in on at by as it we they he she not have has had can could will would should may might do does did'.split(' '));
+      const freq={}; (text.toLowerCase().match(/[a-z]{3,}/g)||[]).forEach(w=>{if(!stop.has(w))freq[w]=(freq[w]||0)+1;});
+      const ranked=sentences.map((s,i)=>{const words=s.toLowerCase().match(/[a-z]{3,}/g)||[];const score=words.reduce((n,w)=>n+(freq[w]||0),0)/(words.length+1)+Math.max(0,2-i*.1);return{s,i,score};}).sort((a,b)=>b.score-a.score);
+      const summary=ranked.slice(0,Math.min(3,sentences.length)).sort((a,b)=>a.i-b.i).map(x=>x.s).join(' ');
+      return {summary,keyPoints:ranked.slice(0,Math.min(5,sentences.length)).map(x=>x.s)};
+    }
+    async function handleFile(file) {
+      if(!file) return;
+      if(file.size>10*1024*1024) return toast('Please choose a file smaller than 10 MB','error');
+      $('#uploadStatus').textContent='Reading '+file.name+'…';
+      try {
+        let text='';
+        if(file.name.toLowerCase().endsWith('.pdf')) {
+          if(!window.pdfjsLib) throw new Error('PDF reader is unavailable');
+          const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;
+          for(let i=1;i<=pdf.numPages;i++){const page=await pdf.getPage(i);const content=await page.getTextContent();text+=content.items.map(x=>x.str).join(' ')+'\n';}
+        } else if(file.name.toLowerCase().endsWith('.docx')) {
+          if(!window.mammoth) throw new Error('DOCX reader is unavailable');
+          text=(await mammoth.extractRawText({arrayBuffer:await file.arrayBuffer()})).value;
+        } else text=await file.text();
+        text=text.trim(); if(text.length<20) throw new Error('No readable text was found');
+        const analysis=analyzeText(text);
+        const doc={id:uid(),name:file.name,size:file.size,type:file.name.split('.').pop().toUpperCase(),text:text.slice(0,180000),createdAt:Date.now(),summary:analysis.summary,keyPoints:analysis.keyPoints,questions:[]};
+        state.documents.unshift(doc);runtime.documentId=doc.id;save();renderAll();toast('Document analyzed successfully');
+      } catch(error) { toast(error.message||'Could not read this document','error'); }
+      $('#uploadStatus').textContent='';$('#fileInput').value='';
+    }
+    function renderDocuments() {
+      $('#documentList').innerHTML=state.documents.map(d=>`<div class="document-item ${d.id===runtime.documentId?'active':''}" data-document="${d.id}">${icon('file-text')}<div><b>${esc(d.name)}</b><small>${d.type} · ${(d.size/1024).toFixed(0)} KB</small></div><button data-delete-document="${d.id}" title="Delete">${icon('x')}</button></div>`).join('')||'<p class="form-note" style="text-align:center;padding:15px 0">No document sessions yet.</p>';
+      const d=state.documents.find(x=>x.id===runtime.documentId),main=$('#documentMain');
+      if(!d){main.innerHTML=`<div class="document-empty"><div>${icon('file-search')}<h3>Your documents, made clear</h3><p>Upload a PDF, DOCX, or TXT file. AURA will extract the text, create a source-grounded summary, and answer questions from its content.</p></div></div>`;refreshIcons();return;}
+      main.innerHTML=`<div class="doc-title-row">${icon('file-text')}<div><h2>${esc(d.name)}</h2><p>${d.type} · ${(d.size/1024).toFixed(1)} KB · Added ${formatDate(d.createdAt)}</p></div></div><div class="analysis-section"><h3>${icon('align-left')} Summary <span class="badge source">From your document</span></h3><p>${esc(d.summary)}</p></div><div class="analysis-section"><h3>${icon('list-checks')} Key takeaways <span class="badge source">Extracted</span></h3>${d.keyPoints.map(k=>`<div class="key-point">${esc(k)}</div>`).join('')}</div><div class="analysis-section"><h3>${icon('message-circle-question')} Ask this document</h3><form class="doc-question" id="docQuestionForm"><input class="input" id="docQuestion" required placeholder="What does the document say about…?"><button class="btn btn-primary" type="submit">Ask ${icon('arrow-up')}</button></form><div id="docAnswers">${(d.questions||[]).map(q=>`<div class="doc-answer"><span class="badge ai">AURA explanation</span><p><b>Q: ${esc(q.question)}</b>\n\n${esc(q.answer)}</p><span class="badge source">Source excerpts</span><p>${q.sources.map(esc).join('\n\n')}</p></div>`).join('')}</div></div>`;
+      refreshIcons();
+    }
+    function askDocument(question) {
+      const d=state.documents.find(x=>x.id===runtime.documentId);if(!d)return;
+      const words=question.toLowerCase().match(/[a-z]{3,}/g)||[];const sentences=extractSentences(d.text);
+      const matches=sentences.map(s=>{const lower=s.toLowerCase();return{s,score:words.reduce((n,w)=>n+(lower.includes(w)?1:0),0)}}).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,3).map(x=>x.s);
+      const sources=matches.length?matches:['No exact passage was found. Try using words that appear in the document.'];
+      const answer=matches.length?`The document contains ${matches.length} passage${matches.length>1?'s':''} relevant to your question. Read the source excerpts below for the document-grounded answer. In general terms, connect these passages to your question while keeping any interpretation separate from the original text.`:'I could not find enough matching text to answer reliably from this document. Try a different keyword or a broader question.';
+      d.questions=d.questions||[];d.questions.unshift({question,answer,sources,time:Date.now()});save();renderDocuments();
+    }
+
+    function codingResponse() {
+      const mode=$('#codeMode').value,lang=$('#codeLanguage').value,prompt=$('#codePrompt').value.trim(),code=$('#codeEditor').value.trim();
+      if(mode==='generate') {
+        if(!prompt)return toast('Describe what you want to generate','error');
+        if(lang==='Python') return `Here’s a simple Python starting point for **${esc(prompt)}**:\n\n\`\`\`python\ndef main():\n    print("Hello! Let’s build something useful.")\n\nif __name__ == "__main__":\n    main()\n\`\`\`\n\n### Next steps\n- Replace the example output with your core logic.\n- Add input validation before processing user data.\n- Write a small test for the expected result and one edge case.`;
+        return `Here’s a clean **${esc(lang)}** starter for **${esc(prompt)}**:\n\n\`\`\`javascript\n// A small, testable starting point\nfunction createSolution(input) {\n  if (input == null) {\n    throw new Error("Input is required");\n  }\n\n  // Replace this example with your core logic.\n  return {\n    success: true,\n    result: input\n  };\n}\n\nconsole.log(createSolution("Hello, AURA!"));\n\`\`\`\n\nFor a production-ready result, connect your preferred AI model in **Settings → AI connection** and include any framework or runtime requirements in your prompt.`;
+      }
+      if(!code&&mode!=='teach')return toast('Paste some code first','error');
+      if(mode==='explain') {
+        const lines=code.split('\n').length,functions=(code.match(/function\s+\w+|def\s+\w+|=>/g)||[]).length;
+        return `### Code overview\nThis **${esc(lang)}** snippet contains approximately **${lines} lines** and **${functions} function-like structure${functions===1?'':'s'}**.\n\n1. Read it from top to bottom and identify declarations.\n2. Track how data changes as it moves through the code.\n3. Separate input/output operations from the core logic.\n4. Check conditions, loops, and return values for edge cases.\n\n\`\`\`${lang.toLowerCase()}\n${code.slice(0,4000)}\n\`\`\`\n\n**Beginner tip:** run the code with one small, known input and follow that value through each step. Connect an AI model for a line-by-line semantic explanation.`;
+      }
+      if(mode==='debug') {
+        const opens=(code.match(/[\(\[\{]/g)||[]).length,closes=(code.match(/[\)\]\}]/g)||[]).length;
+        return `### Initial debugging report\n${opens!==closes?`⚠️ There may be a bracket mismatch: **${opens} opening** versus **${closes} closing** symbols.`:'✅ No obvious bracket-count mismatch was detected.'}\n\nCheck these common causes next:\n- Misspelled variables or function names\n- Incorrect data types and null/undefined values\n- Off-by-one loop boundaries\n- Missing return statements or imports\n- Unhandled asynchronous operations\n\nAdd the exact error message and expected behavior to your prompt for a more targeted diagnosis. Never run untrusted code outside a safe sandbox.`;
+      }
+      if(mode==='improve') return `### Improvement opportunities\n- **Clarify intent:** use descriptive names and small, single-purpose functions.\n- **Validate boundaries:** handle empty, missing, and malformed inputs.\n- **Reduce repetition:** extract shared logic only when it improves readability.\n- **Handle failure:** return useful errors without exposing sensitive details.\n- **Test behavior:** cover the happy path, an edge case, and a failure case.\n\n\`\`\`${lang.toLowerCase()}\n${code.slice(0,4000)}\n\`\`\`\n\nStart with the change that makes the code easiest to understand, then measure before optimizing performance.`;
+      return `### ${esc(prompt||lang+' programming')}\n\nA good way to learn this is to combine a small explanation with an immediate experiment.\n\n1. **Predict:** write down what you think a tiny example will do.\n2. **Run:** test it in a safe environment.\n3. **Change one thing:** observe how the result changes.\n4. **Explain:** describe the concept in your own words.\n\nTry this pattern:\n\n\`\`\`${lang.toLowerCase()}\n// 1. Define a tiny example\n// 2. Predict the output\n// 3. Run it and compare\n// 4. Modify one value and repeat\n\`\`\`\n\nTell me your current experience level and the exact concept you find confusing, and I’ll adapt the lesson.`;
+    }
+    function generateArt(prompt) {
+      const seed=[...prompt].reduce((a,c)=>a+c.charCodeAt(0),0),h1=seed%360,h2=(h1+70+seed%100)%360,x=20+seed%55,y=15+(seed*3)%55;
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" role="img" aria-label="${esc(prompt)}"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="hsl(${h1} 75% 57%)"/><stop offset=".5" stop-color="hsl(${h2} 80% 45%)"/><stop offset="1" stop-color="#10152b"/></linearGradient><radialGradient id="r"><stop stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><filter id="b"><feGaussianBlur stdDeviation="25"/></filter></defs><rect width="800" height="520" fill="url(#g)"/><circle cx="${x*10}" cy="${y*7}" r="180" fill="hsl(${h2} 90% 70%)" opacity=".34" filter="url(#b)"/><path d="M0 400 Q180 ${170+seed%130} 390 350 T800 270 V520 H0Z" fill="#0b1026" opacity=".62"/><circle cx="${420+seed%150}" cy="${130+seed%80}" r="75" fill="url(#r)" opacity=".5"/><g fill="none" stroke="#fff" stroke-opacity=".24"><circle cx="400" cy="260" r="160"/><circle cx="400" cy="260" r="210" stroke-dasharray="5 15"/></g><text x="36" y="472" fill="white" fill-opacity=".8" font-family="system-ui" font-size="15" letter-spacing="3">IMAGINED BY AURA</text></svg>`;
+    }
+    async function generateCreation() {
+      const type=$('#creationType').value,prompt=$('#creativePrompt').value.trim(),tone=$('#creativeTone').value;
+      if(!prompt)return toast('Describe your idea first','error');
+      const title=truncate(prompt,48);let creation={id:uid(),type,title,prompt,tone,createdAt:Date.now()};
+      if(type==='image') {
+        if(apiBase()&&state.settings.apiKey) {
+          try { const res=await fetch(apiBase()+'/images/generations',{method:'POST',headers:{'Content-Type':'application/json','Authorization':`Bearer ${state.settings.apiKey}`},body:JSON.stringify({model:'gpt-image-1',prompt:`${prompt}. Style: ${tone}`,size:'1024x1024'})});if(!res.ok)throw new Error();const data=await res.json();const item=data.data?.[0];creation.imageUrl=item.url||(item.b64_json?`data:image/png;base64,${item.b64_json}`:null);if(!creation.imageUrl)throw new Error(); }
+          catch(_) { creation.svg=generateArt(prompt);toast('Image API unavailable — generated original SVG art'); }
+        } else creation.svg=generateArt(prompt);
+      } else if(type==='caption') creation.content=`✨ ${prompt}\n\nMade for people who believe ${tone.toLowerCase()} ideas can change an ordinary day. Save this for your next spark of inspiration.\n\n#AURA #CreateMore #InspiredDaily #${(prompt.match(/[a-z]+/i)?.[0]||'Ideas')}`;
+      else if(type==='marketing') creation.content=`${prompt.toUpperCase()}\n\nA ${tone.toLowerCase()} solution designed around one simple belief: meaningful progress should feel effortless.\n\nDiscover a more thoughtful way to move from idea to outcome. Clear value, considered details, and an experience built entirely around you.\n\nCall to action: Start your next chapter today.`;
+      else if(type==='names') {const word=(prompt.match(/[a-z]+/i)?.[0]||'Nova');const cap=word[0].toUpperCase()+word.slice(1).toLowerCase();creation.content=`${cap}ly\nA modern, approachable name with room to grow.\n\n${cap}ora\nDistinctive, fluid, and memorable.\n\nNorth ${cap}\nPurposeful and grounded.\n\n${cap} & Co.\nWarm, collaborative, and timeless.\n\n${cap} Labs\nExperimental and innovation-led.\n\nAlways check domain, trademark, and local business-name availability before deciding.`;}
+      else if(type==='poster') creation.content=`POSTER CONCEPT — ${prompt.toUpperCase()}\n\nVISUAL DIRECTION\nA ${tone.toLowerCase()} composition with one unmistakable focal point, generous negative space, and a subtle gradient glow.\n\nHEADLINE\n“Make the ordinary extraordinary.”\n\nLAYOUT\n• Oversized headline across the upper third\n• Central hero visual with layered depth\n• Short supporting line and clear call to action below\n• Small footer for date, brand, or location\n\nPALETTE\nDeep navy · electric violet · soft blue · warm white`;
+      else creation.content=`CREATIVE WRITING SPARKS\n\n1. Begin with an ordinary character who receives an extraordinary message meant for someone else.\n2. Set the story in a world where ${prompt.toLowerCase()} is the one thing nobody is allowed to discuss.\n3. Write the final scene first, then reveal how an unexpected act of kindness made it inevitable.\n\nOPENING LINE\n“The morning ${prompt.toLowerCase()} appeared, everyone in town remembered a different version of the same dream.”`;
+      runtime.lastCreation=creation;renderCreativeResult();toast('Creation ready');
+    }
+    function renderCreativeResult() {
+      const c=runtime.lastCreation,result=$('#creativeResult');if(!c)return;
+      result.innerHTML=c.svg?c.svg:c.imageUrl?`<img src="${esc(c.imageUrl)}" alt="${esc(c.prompt)}">`:`<div class="creation-text">${esc(c.content)}</div>`;
+      $('#saveCreation').classList.remove('hidden');$('#regenerateCreation').classList.remove('hidden');refreshIcons();
+    }
+    function renderCreations() {
+      $('#creationCount').textContent=`${state.creations.length} saved`;
+      $('#creationGallery').innerHTML=state.creations.length?state.creations.map(c=>`<article class="creation-card card"><div class="creation-preview">${c.svg||''}${c.imageUrl?`<img src="${esc(c.imageUrl)}" alt="${esc(c.title)}">`:''}${!c.svg&&!c.imageUrl?icon(c.type==='names'?'badge-check':'file-text'):''}</div><div class="creation-card-info"><b>${esc(c.title)}</b><small>${esc(c.type)} · ${formatDate(c.createdAt)}</small><div class="creation-card-actions"><button data-download-creation="${c.id}" title="Download">${icon('download')}</button><button data-delete-creation="${c.id}" title="Delete">${icon('trash-2')}</button></div></div></article>`).join(''):`<div class="empty" style="grid-column:1/-1">${icon('bookmark')}<p>Save your favorite creations to find them here.</p></div>`;
+      refreshIcons();
+    }
+    function fixGrammar(text) {
+      let t=text.trim().replace(/\s+/g,' ').replace(/\bi\b/g,'I').replace(/\s+([,.!?;:])/g,'$1').replace(/\b(dont|don't)\b/gi,"don't").replace(/\b(cant|can't)\b/gi,"can't").replace(/\b(wont|won't)\b/gi,"won't").replace(/\b(isnt|isn't)\b/gi,"isn't").replace(/\b(doesnt|doesn't)\b/gi,"doesn't").replace(/\b(im|i'm)\b/gi,"I'm").replace(/\b(youre|you're)\b/gi,"you're");
+      if(t)t=t[0].toUpperCase()+t.slice(1);if(t&&!/[.!?]$/.test(t))t+='.';return t;
+    }
+    const translations={
+      'Kiswahili':{'hello':'Habari','good morning':'Habari za asubuhi','good evening':'Habari za jioni','how are you':'Habari yako?','how are you?':'Habari yako?','thank you':'Asante','thank you very much':'Asante sana','welcome':'Karibu','goodbye':'Kwaheri','please':'Tafadhali','yes':'Ndiyo','no':'Hapana','i love you':'Nakupenda','my name is':'Jina langu ni','what is your name?':'Jina lako nani?','where are you going?':'Unaenda wapi?','i am fine':'Nzuri','see you later':'Tutaonana baadaye'},
+      'English':{'habari':'Hello','habari za asubuhi':'Good morning','habari za jioni':'Good evening','habari yako':'How are you?','habari yako?':'How are you?','asante':'Thank you','asante sana':'Thank you very much','karibu':'Welcome','kwaheri':'Goodbye','tafadhali':'Please','ndiyo':'Yes','hapana':'No','nakupenda':'I love you','jina langu ni':'My name is','nzuri':'I am fine','tutaonana baadaye':'See you later'}
+    };
+    function languageResponse() {
+      const mode=$('#languageMode').value,text=$('#languageInput').value.trim(),source=$('#sourceLanguage').value,target=$('#targetLanguage').value;if(!text)return toast('Enter some text first','error');
+      if(mode==='translate') {const phrase=translations[target]?.[text.toLowerCase()];if(phrase)return phrase;if(source===target)return text;if(apiBase()&&state.settings.apiKey)return `Connect through the AI Assistant for model-powered translation. Send this prompt:\n\n“Translate the following ${source} text into natural ${target}, preserving meaning and tone:\n\n${text}”`;return `Quick phrase translation is available for common English–Kiswahili expressions. “${text}” is not in the built-in phrasebook.\n\nConnect an AI model in Settings for full ${source} → ${target} translation.`;}
+      if(mode==='grammar')return fixGrammar(text);
+      if(mode==='professional')return `Dear colleague,\n\n${fixGrammar(text)}\n\nI would appreciate your thoughts and look forward to hearing from you.\n\nKind regards,`;
+      if(mode==='friendly')return `Hi there!\n\n${fixGrammar(text)}\n\nHope that helps — just let me know if there’s anything else you need!`;
+      if(mode==='simple')return fixGrammar(text).replace(/\butilize\b/gi,'use').replace(/\bapproximately\b/gi,'about').replace(/\bcommence\b/gi,'start').replace(/\bregarding\b/gi,'about').replace(/\bfurthermore\b/gi,'also');
+      const definitions={serendipity:'The occurrence of finding something valuable or pleasant without looking for it.',resilient:'Able to recover quickly from difficulty or change.',ubiquitous:'Present, appearing, or found everywhere.',pragmatic:'Focused on practical results rather than theory alone.',meticulous:'Showing great attention to detail; very careful and precise.'};
+      const word=text.toLowerCase().replace(/[^a-z]/g,'');return definitions[word]?`${word}\n\n${definitions[word]}\n\nExample: “Her ${word} approach helped the team navigate an unexpected challenge.”`:`“${text}” needs context for a reliable definition. Paste the full sentence as well, or connect an AI model for a detailed explanation, pronunciation, and examples.`;
+    }
+    function renderProductivity() {
+      const sorted=[...state.tasks].sort((a,b)=>(a.done-b.done)||a.date.localeCompare(b.date));
+      $('#taskCount').textContent=`${state.tasks.filter(t=>!t.done).length} open`;
+      $('#taskList').innerHTML=sorted.length?sorted.map(t=>`<div class="task-item ${t.done?'done':''}"><input type="checkbox" data-task-check="${t.id}" ${t.done?'checked':''}><div class="task-item-info"><b>${esc(t.title)}</b><small>${t.date===todayKey()?'Today':formatDate(t.date+'T12:00:00')}</small></div><span class="task-priority ${t.priority}">${t.priority}</span><button data-delete-task="${t.id}" aria-label="Delete task">${icon('trash-2')}</button></div>`).join(''):`<div class="empty">${icon('list-checks')}<p>Your list is clear. Add a meaningful next step.</p></div>`;
+      $('#goalList').innerHTML=state.goals.length?state.goals.map(g=>`<div class="goal-item"><div><span>${esc(g.title)}</span><b>${g.progress}%</b></div><input type="range" min="0" max="100" value="${g.progress}" data-goal-progress="${g.id}" aria-label="Goal progress"></div>`).join(''):`<div class="empty"><p>Add a goal to track your progress.</p></div>`;
+      const todayTasks=state.tasks.filter(t=>t.date===todayKey()&&!t.done);
+      const blocks=[{time:'08:30',title:'Plan and prioritize',sub:'Choose the three outcomes that matter'},...todayTasks.slice(0,4).map((t,i)=>({time:['09:00','11:00','14:00','16:00'][i],title:t.title,sub:`${t.priority} priority · Focused work block`})),{time:'17:30',title:'Review and reset',sub:'Capture progress and prepare tomorrow'}];
+      $('#schedule').innerHTML=blocks.map(b=>`<div class="schedule-item"><time>${b.time}</time><div>${esc(b.title)}<small>${esc(b.sub)}</small></div></div>`).join('');
+      const done=state.tasks.filter(t=>t.done).length,total=state.tasks.length,rate=total?Math.round(done/total*100):0;
+      $('#weekDone').textContent=done;$('#weekOpen').textContent=total-done;$('#weekRate').textContent=rate+'%';
+      $('#weeklyNarrative').textContent=total?`${done?'You are building steady momentum.':'A fresh week is full of possibility.'} You have completed ${done} of ${total} tracked tasks. Keep your next actions small, visible, and meaningful.`:'Add a few tasks to generate your personal weekly productivity summary.';
+      if(!$('#taskDate').value)$('#taskDate').value=todayKey();refreshIcons();
+    }
+    function renderNotifications() {
+      $('#notificationList').innerHTML=state.notifications.length?[...state.notifications].reverse().map(n=>`<div class="notification-item ${n.read?'':'unread'}">${icon(n.icon||'bell')}<div><b>${esc(n.title)}</b><p>${esc(n.text)}</p><small>${formatDate(n.time)}</small></div></div>`).join(''):'<div class="empty"><p>You’re all caught up.</p></div>';refreshIcons();
+    }
+    function renderAll(){renderUser();renderDashboard();renderChat();renderDocuments();renderProductivity();renderCreations();refreshIcons();}
+
+    function downloadCreation(c) {
+      let content,type,ext;if(c.svg){content=c.svg;type='image/svg+xml';ext='svg';}else if(c.imageUrl&&c.imageUrl.startsWith('data:')){const a=document.createElement('a');a.href=c.imageUrl;a.download='aura-creation.png';a.click();return;}else{content=c.content||c.imageUrl||'';type='text/plain';ext='txt';}
+      const url=URL.createObjectURL(new Blob([content],{type})),a=document.createElement('a');a.href=url;a.download=`aura-${c.type}.${ext}`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+    }
+    function observeReveals(){if(!('IntersectionObserver'in window)){$$('.reveal').forEach(x=>x.classList.add('visible'));return;}const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target);}}),{threshold:.08});$$('.reveal:not(.visible)').forEach(el=>observer.observe(el));}
+
+    document.addEventListener('click',async e=>{
+      const auth=e.target.closest('[data-auth]');if(auth){e.preventDefault();openAuth(auth.dataset.auth,auth.dataset.plan);return;}
+      const demo=e.target.closest('[data-demo-login]');if(demo){e.preventDefault();demoLogin();return;}
+      const switchAuth=e.target.closest('[data-switch-auth]');if(switchAuth){openAuth(switchAuth.dataset.switchAuth);return;}
+      const close=e.target.closest('[data-close-modal]');if(close){closeModal(close.closest('.modal'));return;}
+      const view=e.target.closest('[data-view-target]');if(view){e.preventDefault();switchView(view.dataset.viewTarget);return;}
+      const tool=e.target.closest('[data-open-tool]');if(tool){const id=tool.dataset.openTool;if(!state.user){runtime.pendingPlan=null;openAuth('signup');runtime.view=toolMeta[id].view;}else switchView(toolMeta[id].view);return;}
+      const fav=e.target.closest('[data-favorite]');if(fav){e.preventDefault();e.stopPropagation();const id=fav.dataset.favorite;state.favorites=state.favorites.includes(id)?state.favorites.filter(x=>x!==id):[...state.favorites,id];save();renderToolCards();return;}
+      const newChat=e.target.closest('[data-new-chat]');if(newChat){runtime.conversationId=null;switchView('assistant');renderChat();$('#chatInput').focus();return;}
+      const conv=e.target.closest('[data-conversation]');if(conv&&!e.target.closest('[data-delete-conversation]')){runtime.conversationId=conv.dataset.conversation;switchView('assistant');renderChat();return;}
+      const delConv=e.target.closest('[data-delete-conversation]');if(delConv){e.stopPropagation();const id=delConv.dataset.deleteConversation;state.conversations=state.conversations.filter(c=>c.id!==id);if(runtime.conversationId===id)runtime.conversationId=null;save();renderAll();toast('Conversation deleted');return;}
+      const prompt=e.target.closest('[data-quick-prompt],[data-chat-prompt]');if(prompt){const text=prompt.dataset.quickPrompt||prompt.dataset.chatPrompt;startConversation(text);return;}
+      const copy=e.target.closest('[data-copy-message]');if(copy){const c=currentConversation(),m=c?.messages[+copy.dataset.copyMessage];if(m){await navigator.clipboard?.writeText(m.content);toast('Response copied');}return;}
+      const regen=e.target.closest('[data-regenerate]');if(regen){if(runtime.streaming)return;const c=currentConversation(),idx=+regen.dataset.regenerate;const prior=[...(c?.messages.slice(0,idx)||[])].reverse().find(m=>m.role==='user');if(c&&prior){c.messages=c.messages.slice(0,idx);runtime.streaming=true;renderAll();try{await generateAssistantReply(c);}finally{runtime.streaming=false;save();renderAll();}}return;}
+      const doc=e.target.closest('[data-document]');if(doc&&!e.target.closest('[data-delete-document]')){runtime.documentId=doc.dataset.document;switchView('documents');renderDocuments();return;}
+      const delDoc=e.target.closest('[data-delete-document]');if(delDoc){e.stopPropagation();const id=delDoc.dataset.deleteDocument;state.documents=state.documents.filter(d=>d.id!==id);if(runtime.documentId===id)runtime.documentId=null;save();renderAll();toast('Document session deleted');return;}
+      const delTask=e.target.closest('[data-delete-task]');if(delTask){state.tasks=state.tasks.filter(t=>t.id!==delTask.dataset.deleteTask);save();renderAll();return;}
+      const delCreation=e.target.closest('[data-delete-creation]');if(delCreation){state.creations=state.creations.filter(c=>c.id!==delCreation.dataset.deleteCreation);save();renderCreations();renderDashboard();return;}
+      const download=e.target.closest('[data-download-creation]');if(download){const c=state.creations.find(x=>x.id===download.dataset.downloadCreation);if(c)downloadCreation(c);return;}
+      if(e.target.classList.contains('modal'))closeModal(e.target);
+    });
+    document.addEventListener('change',e=>{
+      const task=e.target.closest('[data-task-check]');if(task){const t=state.tasks.find(x=>x.id===task.dataset.taskCheck);if(t){t.done=task.checked;save();renderAll();if(t.done)toast('Nice work — task completed');}}
+    });
+    document.addEventListener('input',e=>{const goal=e.target.closest('[data-goal-progress]');if(goal){const g=state.goals.find(x=>x.id===goal.dataset.goalProgress);if(g){g.progress=+goal.value;goal.previousElementSibling.lastElementChild.textContent=g.progress+'%';save();}}});
+    document.addEventListener('submit',e=>{
+      if(e.target.id==='docQuestionForm'){e.preventDefault();askDocument($('#docQuestion').value.trim());}
+    });
+
+    $('#heroPromptForm').addEventListener('submit',e=>{e.preventDefault();const p=$('#heroPrompt').value.trim();if(!p)return;runtime.pendingPrompt=p;if(state.user)enterApp();else openAuth('signup');});
+    $('#dashboardPromptForm').addEventListener('submit',e=>{e.preventDefault();const p=$('#dashboardPrompt').value.trim();if(p){$('#dashboardPrompt').value='';startConversation(p);}});
+    $('#chatForm').addEventListener('submit',e=>{e.preventDefault();sendMessage($('#chatInput').value);});
+    $('#chatInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMessage(e.target.value);}});
+    $('#chatInput').addEventListener('input',e=>{e.target.style.height='auto';e.target.style.height=Math.min(e.target.scrollHeight,150)+'px';});
+    $('#renameChatBtn').addEventListener('click',()=>{const c=currentConversation();if(!c)return;const name=prompt('Conversation name',c.title);if(name?.trim()){c.title=name.trim();save();renderAll();}});
+    $('#clearChatBtn').addEventListener('click',()=>{const c=currentConversation();if(!c)return;if(confirm('Clear all messages in this conversation?')){c.messages=[];save();renderAll();}});
+    $('#deleteChatBtn').addEventListener('click',()=>{const c=currentConversation();if(!c)return;if(confirm('Delete this conversation permanently?')){state.conversations=state.conversations.filter(x=>x.id!==c.id);runtime.conversationId=null;save();renderAll();}});
+    $('#authForm').addEventListener('submit',e=>{e.preventDefault();const email=$('#authEmail').value.trim();let name=$('#authName').value.trim();if(runtime.authMode==='signin')name=state.user?.name||email.split('@')[0].replace(/[._-]/g,' ').replace(/\b\w/g,c=>c.toUpperCase());state.user={name:name||'AURA User',email};if(runtime.pendingPlan)state.plan=runtime.pendingPlan;seedWorkspace();save();enterApp();toast(`Welcome${runtime.authMode==='signin'?' back':''}, ${state.user.name.split(' ')[0]}!`);});
+    $('#settingsForm').addEventListener('submit',e=>{e.preventDefault();state.user={name:$('#settingsName').value.trim()||'AURA User',email:$('#settingsEmail').value.trim()};state.settings={endpoint:$('#apiEndpoint').value.trim(),apiKey:$('#apiKey').value.trim(),model:$('#apiModel').value.trim()||'gpt-4o-mini'};save();closeModal($('#settingsModal'));renderAll();toast('Settings saved');});
+    $('#signOutBtn').addEventListener('click',signOut);
+    function openSettings(){if(!state.user)return;$('#settingsName').value=state.user.name;$('#settingsEmail').value=state.user.email;$('#apiEndpoint').value=state.settings.endpoint;$('#apiKey').value=state.settings.apiKey;$('#apiModel').value=state.settings.model;openModal('settingsModal');}
+    $('#accountBtn').addEventListener('click',openSettings);$('#topAccountBtn').addEventListener('click',openSettings);$('#upgradeBtn').addEventListener('click',()=>{state.plan='Pro';save();renderUser();toast('Pro demo plan activated');});
+    $$('.theme-toggle').forEach(btn=>btn.addEventListener('click',()=>{state.theme=state.theme==='dark'?'light':'dark';save();applyTheme();}));
+    $('#mobileMenuBtn').addEventListener('click',()=>$('#navLinks').classList.toggle('mobile-open'));
+    $$('#navLinks a').forEach(a=>a.addEventListener('click',()=>$('#navLinks').classList.remove('mobile-open')));
+    $('#sidebarOpen').addEventListener('click',()=>{$('#sidebar').classList.add('open');$('#sidebarOverlay').classList.add('open');});
+    $('#sidebarOverlay').addEventListener('click',()=>{$('#sidebar').classList.remove('open');$('#sidebarOverlay').classList.remove('open');});
+    $('#notificationBtn').addEventListener('click',e=>{e.stopPropagation();$('#notificationPanel').classList.toggle('open');});
+    $('#notificationPanel').addEventListener('click',e=>e.stopPropagation());
+    document.addEventListener('click',()=>$('#notificationPanel').classList.remove('open'));
+    $('#markReadBtn').addEventListener('click',()=>{state.notifications.forEach(n=>n.read=true);save();renderDashboard();});
+    $('#searchTrigger').addEventListener('click',()=>{switchView('assistant');setTimeout(()=>$('#chatInput').focus(),100);});
+    $('#uploadZone').addEventListener('click',()=>$('#fileInput').click());
+    $('#fileInput').addEventListener('change',e=>handleFile(e.target.files[0]));
+    ['dragenter','dragover'].forEach(type=>$('#uploadZone').addEventListener(type,e=>{e.preventDefault();$('#uploadZone').classList.add('dragging');}));
+    ['dragleave','drop'].forEach(type=>$('#uploadZone').addEventListener(type,e=>{e.preventDefault();$('#uploadZone').classList.remove('dragging');}));
+    $('#uploadZone').addEventListener('drop',e=>handleFile(e.dataTransfer.files[0]));
+    $('#sampleCodeBtn').addEventListener('click',()=>{$('#codeLanguage').value='JavaScript';$('#codeMode').value='improve';$('#codePrompt').value='A function that calculates a discounted price';$('#codeEditor').value=`function getPrice(price, discount) {\n  var final = price - price * discount;\n  return final\n}`;toast('Example loaded');});
+    $('#runCodeBtn').addEventListener('click',()=>{const result=codingResponse();if(!result)return;$('#codingOutput').innerHTML=`<div class="message-content">${renderMarkdown(result)}</div>`;$('#copyCodeOutput').classList.remove('hidden');highlightCode();refreshIcons();});
+    $('#copyCodeOutput').addEventListener('click',async()=>{await navigator.clipboard?.writeText($('#codingOutput').innerText);toast('Output copied');});
+    $('#generateCreationBtn').addEventListener('click',generateCreation);$('#regenerateCreation').addEventListener('click',generateCreation);
+    $('#saveCreation').addEventListener('click',()=>{if(!runtime.lastCreation)return;state.creations.unshift({...runtime.lastCreation,id:uid()});save();renderCreations();renderDashboard();toast('Creation saved');});
+    $('#runLanguageBtn').addEventListener('click',()=>{const result=languageResponse();if(result===undefined)return;$('#languageOutput').classList.remove('language-placeholder');$('#languageOutput').textContent=result;});
+    $('#copyLanguageBtn').addEventListener('click',async()=>{const text=$('#languageOutput').innerText;if(text){await navigator.clipboard?.writeText(text);toast('Result copied');}});
+    $('#swapLanguages').addEventListener('click',()=>{const a=$('#sourceLanguage').value;$('#sourceLanguage').value=$('#targetLanguage').value;$('#targetLanguage').value=a;});
+    $('#taskForm').addEventListener('submit',e=>{e.preventDefault();const title=$('#taskTitle').value.trim();if(!title)return;state.tasks.push({id:uid(),title,date:$('#taskDate').value||todayKey(),priority:$('#taskPriority').value,done:false,createdAt:Date.now()});$('#taskTitle').value='';save();renderAll();toast('Task added');});
+    $('#addGoalBtn').addEventListener('click',()=>{const title=prompt('What would you like to achieve?');if(title?.trim()){state.goals.push({id:uid(),title:title.trim(),progress:0});save();renderProductivity();}});
+    $('#planDayBtn').addEventListener('click',()=>{renderProductivity();toast('Your day has been organized');});$('#refreshSchedule').addEventListener('click',renderProductivity);
+    $$('[data-billing]').forEach(btn=>btn.addEventListener('click',()=>{$$('[data-billing]').forEach(b=>b.classList.toggle('active',b===btn));const yearly=btn.dataset.billing==='yearly';$$('.price-value').forEach(p=>p.textContent=yearly?p.dataset.yearly:p.dataset.monthly);}));
+    document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();if(state.user&&$('#app').style.display==='block'){switchView('assistant');$('#chatInput').focus();}else $('#heroPrompt').focus();}if(e.key==='Escape'){$$('.modal.open').forEach(closeModal);$('#notificationPanel').classList.remove('open');}});
+    window.addEventListener('scroll',()=>$('#landingNav').classList.toggle('scrolled',scrollY>20));
+    applyTheme();renderToolCards();renderUser();observeReveals();refreshIcons();
+    if(location.hash==='#app'&&state.user)enterApp();
+  </script>
+</body>
+</html>

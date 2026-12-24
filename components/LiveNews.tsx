@@ -1,0 +1,9 @@
+"use client";
+import { useEffect,useState } from "react";
+import { ExternalLink, Radio } from "lucide-react";
+type Item={title:string;link:string;publishedAt:string|null;excerpt:string;publisher:string};
+export default function LiveNews(){
+ const [items,setItems]=useState<Item[]>([]);const [error,setError]=useState("");const [loading,setLoading]=useState(true);
+ useEffect(()=>{fetch("/api/news").then(async r=>{if(!r.ok)throw new Error("News feeds are temporarily unavailable.");return r.json();}).then(d=>setItems(d.items||[])).catch(e=>setError(e.message)).finally(()=>setLoading(false));},[]);
+ return <section className="container pb-14"><div className="flex items-center gap-2 text-blue-300 text-sm uppercase tracking-widest"><Radio size={16}/> Live publisher feeds</div><h2 className="text-3xl font-bold mt-2 mb-6">Around the tech world</h2>{loading?<p className="muted">Loading headlines from configured RSS publishers…</p>:error?<p className="muted">{error}</p>:!items.length?<p className="muted">No feed items are available right now.</p>:<div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">{items.slice(0,9).map((x,i)=><article key={`${x.link}-${i}`} className="panel p-5"><p className="text-xs text-blue-300">{x.publisher} {x.publishedAt?`· ${new Date(x.publishedAt).toLocaleDateString()}`:""}</p><h3 className="font-bold mt-3 leading-snug">{x.title}</h3>{x.excerpt&&<p className="muted text-sm mt-3 line-clamp-3">{x.excerpt}</p>}{x.link&&<a href={x.link} target="_blank" rel="noreferrer" className="text-blue-300 text-sm inline-flex items-center gap-2 mt-4">Read at publisher <ExternalLink size={14}/></a>}</article>)}</div>}<p className="muted text-xs mt-4">Headlines are retrieved from original publishers. Content and availability depend on each feed.</p></section>;
+}
