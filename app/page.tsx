@@ -9,6 +9,12 @@ export default function Home(){
  const featured=articles.find(a=>a.featured)!;
  const rest=articles.filter(a=>a.id!==featured.id);
  return <main>
+  <section className="container pt-6">
+   <div className="panel p-5 md:p-6 flex flex-wrap items-center justify-between gap-4 border-blue-500/30">
+    <div><p className="text-blue-300 text-xs font-semibold tracking-widest uppercase">AURA AI workspace</p><p className="muted text-sm mt-1">Ask, create, learn, code, and organize in the integrated intelligent workspace.</p></div>
+    <Link href="/aura" className="button"><Sparkles size={17}/> Launch AURA AI <ArrowRight size={17}/></Link>
+   </div>
+  </section>
   <section className="container pt-12 pb-10">
    <div className="flex flex-wrap items-center gap-2 mb-6"><span className="pill border-blue-500/50 text-blue-300">THE DAILY TECHNOLOGY BRIEFING</span><span className="muted text-xs">Curious minds. Clear insights.</span></div>
    <div className="grid lg:grid-cols-[1.35fr_.65fr] gap-8 items-center">
